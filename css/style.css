@@ -60,7 +60,7 @@
   --fonte-base: "Montserrat", sans-serif;
   --fs-hero: clamp(1.5rem, 0.45rem + 3vw, 2.5rem); /* saudação */
   --fs-subtitulo: clamp(1.5rem, 0.45rem + 3vw, 2.5rem); /* subtítulos */
-  --fs-body: clamp(1rem, 2.65vw, 1.8rem); /* texto do "Sobre mim" */
+  --fs-body: clamp(1rem, 0.8rem + 0.9vw, 1.3rem); /* texto do "Sobre mim" (3 parágrafos) */
 
   /* ── Raios ── */
   --radius-sm: 0.6rem;
