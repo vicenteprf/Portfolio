@@ -397,6 +397,12 @@ main p {
   box-shadow: var(--glow-suave);
 }
 
+/* Currículo: botão principal com o degradê roxo */
+.acoes-apresentacao .btn-curriculo {
+  border-color: transparent;
+  background: var(--gradient-btn);
+}
+
 /* Foto de perfil: moldura redonda (.borda) + fundo (::before) + foto */
 .container-img {
   --moldura: 0.65rem; /* espessura da borda roxa */
