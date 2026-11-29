@@ -67,12 +67,12 @@ const myObserver = new IntersectionObserver(alternarShow, { threshold: 0.2 });
 
 // Observador das seções de habilidades e projetos, para a animação começar
 // mais tarde.
-// rootMargin encolhe a "tela" que o observer considera: com -30% embaixo,
-// a seção só conta como visível quando o topo dela passa de 70% da altura
-// da tela. Usei rootMargin em vez de um threshold maior porque no celular
+// rootMargin encolhe a "tela" que o observer considera: com -15% embaixo,
+// a seção só conta como visível quando o topo dela passa de 85% da altura
+// da tela (antes era -30%, mas o conteúdo demorava a aparecer). Usei rootMargin em vez de um threshold maior porque no celular
 // a seção é mais alta que a tela e nunca chegaria a 50% visível.
 const observerTardio = new IntersectionObserver(alternarShow, {
-  rootMargin: "0px 0px -30% 0px",
+  rootMargin: "0px 0px -15% 0px",
 });
 
 

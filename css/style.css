@@ -910,12 +910,12 @@ footer {
   --entrada-x: 0px;
   --entrada-y: 50px;
   opacity: 0;
-  filter: blur(1rem);
+  filter: blur(0.4rem);
   transform: translate(var(--entrada-x), var(--entrada-y));
   transition:
-    opacity 1s,
-    filter 1s,
-    transform 1s;
+    opacity 0.6s,
+    filter 0.6s,
+    transform 0.6s;
 }
 
 .secao.show > *,
@@ -931,35 +931,35 @@ footer {
 
 /* Habilidades: entra da esquerda, mais devagar */
 #habilidades > * {
-  --entrada-x: -100px;
+  --entrada-x: -40px;
   --entrada-y: 0px;
 }
 
 #habilidades.show > * {
   transition:
-    opacity 1.2s,
-    filter 1.2s,
-    transform 1.2s ease-out;
+    opacity 0.6s,
+    filter 0.6s,
+    transform 0.6s ease-out;
 }
 
 /* Projetos: entra da direita */
 #container-projetos > * {
-  --entrada-x: 100px;
+  --entrada-x: 40px;
   --entrada-y: 0px;
 }
 
 /* Sobre mim: entra da direita. Aqui o movimento fica na própria seção
    porque ela é o card; como é só horizontal, não causa o pisca-pisca */
 #sobre {
-  --entrada-x: 150px;
+  --entrada-x: 60px;
   --entrada-y: 0px;
 }
 
 #sobre.show {
   transition:
-    opacity 1s,
-    filter 1s,
-    transform 1s ease-out;
+    opacity 0.6s,
+    filter 0.6s,
+    transform 0.6s ease-out;
 }
 
 /* Ao pular para uma seção pelo menu, o JS coloca esta classe no <html>
@@ -1029,4 +1029,40 @@ footer {
 .espaco-empilhamento {
   height: calc(var(--espaco-empilhar) + 100vh);
   height: calc(var(--espaco-empilhar) + 100svh);
+}
+
+/* ── Movimento reduzido ──
+   Quem ativa "reduzir movimento" no sistema vê o site sem animações:
+   tudo aparece direto, as seções rolam normalmente (sem travar e
+   encolher) e os espaços extras do empilhamento somem. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .secao > *,
+  #sobre {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .empilhar {
+    position: relative;
+    top: auto;
+    transform: none;
+    opacity: 1;
+    filter: none;
+  }
+
+  :root {
+    --espaco-empilhar: 0px;
+  }
 }
