@@ -7,12 +7,12 @@
               habilidades com 4 por linha
      600px  — tablet pequeno: menu horizontal, mais espaço nas seções,
               apresentação mais larga, habilidades com 4 por linha
-     640px  — projetos em 2 colunas; cards de habilidade um pouco maiores
+     640px  — projetos em 2 colunas (destaque na linha toda); cards de habilidade um pouco maiores
      768px  — tablet: mais espaço entre seções, habilidades com 6 por
               linha (ainda compactas), contato em grade
      960px  — apresentação com mais espaço nas laterais; cards de
               habilidade no tamanho cheio, 4 por linha
-     1080px — habilidades com 6 por linha; projetos em 4 colunas
+     1080px — habilidades com 6 por linha; projetos em 3 colunas
      1100px — desktop: apresentação com texto e foto lado a lado
 
    Tamanhos de texto não aparecem aqui: eles são fluidos (clamp)
@@ -91,6 +91,16 @@
 @media (min-width: 640px) {
   .container-projeto {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 3 cards depois do destaque: o último ocupa a linha inteira, senão
+     ficaria sozinho com um buraco do lado (até 1079px; depois são 3 colunas) */
+  .card-projeto-new:last-child:not(.card-destaque) {
+    grid-column: 1 / -1;
+  }
+
+  .card-destaque .links-projeto-new {
+    max-width: 30rem;
   }
 
   /* com 2 ou mais colunas, cards da mesma linha ficam com a mesma altura */
@@ -175,7 +185,7 @@
   }
 }
 
-/* ── 1080px — habilidades 6 por linha + projetos 4 colunas ─ */
+/* ── 1080px — habilidades 6 por linha + projetos 3 colunas ─ */
 @media (min-width: 1080px) {
   .container-icones-new {
     --cols: 6;
@@ -185,8 +195,13 @@
     --padding-bloco: 3.5rem 2.5rem;
   }
 
+  /* destaque na linha de cima e os outros 3 projetos lado a lado */
   .container-projeto {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card-projeto-new:last-child:not(.card-destaque) {
+    grid-column: auto;
   }
 }
 

@@ -344,7 +344,72 @@
           <h2 id="titulo-projetos" class="titulo-secao">Projetos</h2>
 
           <div class="container-projeto">
-            <!-- Card 1: Gefina -->
+            <!-- Card em destaque: StockFlow (ocupa a linha inteira) -->
+            <article
+              class="card-projeto-new card-destaque"
+              aria-labelledby="projeto-stockflow"
+            >
+              <p class="selo-destaque">
+                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                Projeto em destaque
+              </p>
+
+              <div class="card-header-new">
+                <div class="card-icon-box" aria-hidden="true">
+                  <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                </div>
+                <h3 id="projeto-stockflow">StockFlow</h3>
+              </div>
+
+              <p class="card-description-new">
+                Sistema de controle de estoque inspirado nos quatro anos que
+                passei na logística. Junta o cadastro dos produtos e um
+                dashboard de indicadores com gráficos em Recharts, sobre uma
+                API em Express com Prisma e PostgreSQL.
+              </p>
+
+              <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
+                <li class="tech-pill-new">React</li>
+                <li class="tech-pill-new">TypeScript</li>
+                <li class="tech-pill-new">Tailwind</li>
+                <li class="tech-pill-new">Recharts</li>
+                <li class="tech-pill-new">Express</li>
+                <li class="tech-pill-new">Prisma</li>
+                <li class="tech-pill-new">PostgreSQL</li>
+              </ul>
+
+              <div class="links-projeto-new">
+                <a
+                  href="https://stock-flow-frontend-omega.vercel.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-ver-projeto"
+                  aria-label="Ver projeto StockFlow (abre em nova aba)"
+                >
+                  Ver projeto
+                </a>
+                <a
+                  href="https://github.com/vicenteprf/StockFlow_frontend"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-codigo-projeto"
+                  aria-label="Ver código do frontend do StockFlow no GitHub (abre em nova aba)"
+                >
+                  Frontend
+                </a>
+                <a
+                  href="https://github.com/vicenteprf/StockFlow_backend"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-codigo-projeto"
+                  aria-label="Ver código do backend do StockFlow no GitHub (abre em nova aba)"
+                >
+                  Backend
+                </a>
+              </div>
+            </article>
+
+            <!-- Card 2: Gefina -->
             <article
               class="card-projeto-new"
               aria-labelledby="projeto-gefina"
@@ -357,8 +422,16 @@
               </div>
 
               <p class="card-description-new">
-                Aplicação de gestão financeira com dashboard e paginação,
-                organizada com issues e versionamento.
+                Gestão financeira com dashboard e paginação. Organizei o
+                desenvolvimento com issues e versionamento, como em um projeto
+                de equipe.
+              </p>
+
+              <!-- Aviso: no Render o servidor hiberna quando fica parado -->
+              <p class="card-nota">
+                <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                O primeiro acesso pode levar até 1 minuto enquanto o servidor
+                inicia.
               </p>
 
               <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
@@ -390,51 +463,6 @@
               </div>
             </article>
 
-            <!-- Card 2: Criptomoedas -->
-            <article
-              class="card-projeto-new"
-              aria-labelledby="projeto-criptomoedas"
-            >
-              <div class="card-header-new">
-                <div class="card-icon-box" aria-hidden="true">
-                  <i class="fa-brands fa-bitcoin" aria-hidden="true"></i>
-                </div>
-                <h3 id="projeto-criptomoedas">Criptomoedas</h3>
-              </div>
-
-              <p class="card-description-new">
-                Aplicação React + TypeScript para visualização de dados de
-                criptomoedas em tempo real.
-              </p>
-
-              <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
-                <li class="tech-pill-new">React</li>
-                <li class="tech-pill-new">TypeScript</li>
-                <li class="tech-pill-new">CSS3</li>
-              </ul>
-
-              <div class="links-projeto-new">
-                <a
-                  href="https://criptmoeda.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-ver-projeto"
-                  aria-label="Ver projeto Criptomoedas (abre em nova aba)"
-                >
-                  Ver projeto
-                </a>
-                <a
-                  href="https://github.com/vicenteprf/criptmoeda"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-codigo-projeto"
-                  aria-label="Ver código de Criptomoedas no GitHub (abre em nova aba)"
-                >
-                  Código
-                </a>
-              </div>
-            </article>
-
             <!-- Card 3: Plataforma de ações -->
             <article
               class="card-projeto-new"
@@ -448,8 +476,8 @@
               </div>
 
               <p class="card-description-new">
-                Aplicação full stack para acompanhamento de ações da B3, com
-                autenticação via Google OAuth.
+                Acompanhamento de ações da B3 com login pelo Google (OAuth) e
+                gráficos em Recharts, com front-end em React e API em Express.
               </p>
 
               <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
@@ -482,48 +510,45 @@
               </div>
             </article>
 
-            <!-- Card 4: StockFlow -->
+            <!-- Card 4: Cotação de criptomoedas -->
             <article
               class="card-projeto-new"
-              aria-labelledby="projeto-stockflow"
+              aria-labelledby="projeto-criptomoedas"
             >
               <div class="card-header-new">
                 <div class="card-icon-box" aria-hidden="true">
-                  <i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i>
+                  <i class="fa-brands fa-bitcoin" aria-hidden="true"></i>
                 </div>
-                <h3 id="projeto-stockflow">StockFlow</h3>
+                <h3 id="projeto-criptomoedas">Cotação de Criptomoedas</h3>
               </div>
 
               <p class="card-description-new">
-                Sistema de controle de estoque com dashboard de indicadores em
-                gráficos com Recharts.
+                Consome a API da CoinCap para mostrar o preço das criptomoedas
+                em tempo real, em React com TypeScript.
               </p>
 
               <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
                 <li class="tech-pill-new">React</li>
                 <li class="tech-pill-new">TypeScript</li>
-                <li class="tech-pill-new">Tailwind</li>
-                <li class="tech-pill-new">Express</li>
-                <li class="tech-pill-new">Prisma</li>
-                <li class="tech-pill-new">PostgreSQL</li>
+                <li class="tech-pill-new">CSS3</li>
               </ul>
 
               <div class="links-projeto-new">
                 <a
-                  href="https://stock-flow-frontend-omega.vercel.app/"
+                  href="https://criptmoeda.vercel.app/"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn-ver-projeto"
-                  aria-label="Ver projeto StockFlow (abre em nova aba)"
+                  aria-label="Ver projeto Cotação de Criptomoedas (abre em nova aba)"
                 >
                   Ver projeto
                 </a>
                 <a
-                  href="https://github.com/vicenteprf/StockFlow_backend"
+                  href="https://github.com/vicenteprf/criptmoeda"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn-codigo-projeto"
-                  aria-label="Ver código do StockFlow no GitHub (abre em nova aba)"
+                  aria-label="Ver código do Cotação de Criptomoedas no GitHub (abre em nova aba)"
                 >
                   Código
                 </a>
