@@ -104,6 +104,12 @@
     max-width: 30rem;
   }
 
+  /* certificados: 2 por vez */
+  .certificados-lista {
+    --por-vez: 2;
+    --gap-cert: 1.25rem;
+  }
+
   /* com 2 ou mais colunas, cards da mesma linha ficam com a mesma altura */
   .card-projeto-new {
     min-height: 23rem;
@@ -143,6 +149,18 @@
 
   .footer-card-centered {
     padding: 4.5rem 3rem 2.5rem;
+  }
+
+  /* certificados: título à esquerda e setas à direita */
+  .certificados-cabecalho {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .certificados-cabecalho .titulo-secao {
+    text-align: left;
   }
 
   /* experiência: card mais espaçoso, cargo e período na mesma linha */
@@ -228,6 +246,12 @@
 
   :root {
     --padding-bloco: 3.5rem 2.5rem;
+  }
+
+  /* certificados: 3 por vez */
+  .certificados-lista {
+    --por-vez: 3;
+    --gap-cert: 1.5rem;
   }
 
   /* destaque na linha de cima e os outros 3 projetos lado a lado */

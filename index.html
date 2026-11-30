@@ -91,8 +91,8 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=7" />
-    <link rel="stylesheet" href="css/responsive.css?v=7" />
+    <link rel="stylesheet" href="css/style.css?v=8" />
+    <link rel="stylesheet" href="css/responsive.css?v=8" />
 
     <!-- Sem JavaScript as animações de entrada nunca rodam e o conteúdo
          ficaria invisível (opacity: 0). Aqui ele aparece normalmente. -->
@@ -431,6 +431,254 @@
         </div>
       </section>
 
+      <!-- SEÇÃO CERTIFICADOS (carrossel) -->
+      <section
+        id="certificados"
+        class="secao empilhar"
+        aria-labelledby="titulo-certificados"
+        tabindex="-1"
+      >
+        <div class="certificados-outer-card">
+          <div class="certificados-cabecalho">
+            <div>
+              <h2 id="titulo-certificados" class="titulo-secao">Certificados</h2>
+              <!-- Escondido na tela (sr-only), mas o leitor de tela anuncia a
+                   nova posição ao usar as setas (aria-live) -->
+              <p class="sr-only" id="certificados-contador" aria-live="polite"></p>
+            </div>
+
+            <div class="certificados-setas">
+              <button
+                type="button"
+                class="btn-seta"
+                id="certificados-anterior"
+                aria-controls="certificados-lista"
+                aria-label="Certificado anterior"
+              >
+                <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+              </button>
+              <button
+                type="button"
+                class="btn-seta"
+                id="certificados-proximo"
+                aria-controls="certificados-lista"
+                aria-label="Próximo certificado"
+              >
+                <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- A lista rola na horizontal (scroll-snap): no celular dá para
+               arrastar com o dedo; as setas e os indicadores só rolam ela -->
+          <div
+            class="certificados-carrossel"
+            role="region"
+            aria-roledescription="carrossel"
+            aria-label="Certificados"
+          >
+            <ul class="certificados-lista" id="certificados-lista" tabindex="0">
+              <li class="card-certificado">
+                <div class="certificado-imagem certificado-imagem-topo">
+                  <img
+                    src="assets/certificados/formacao-full-stack.webp"
+                    alt="Certificado: Formação em Desenvolvimento Full Stack"
+                    width="640"
+                    height="452"
+                    loading="lazy"
+                  />
+                  <span class="selo-certificado">Destaque</span>
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Digital College</span>
+                    <span class="certificado-meta">ago/2025 — out/2026 · 192h</span>
+                  </div>
+                  <h3>Formação em Desenvolvimento Full Stack</h3>
+                  <p class="certificado-sub">Front-end, back-end e testes automatizados · online ao vivo</p>
+                  <!-- O PDF original tem dados pessoais (CPF), por isso não é publicado -->
+                  <p class="certificado-pedido">Disponível sob pedido</p>
+                </div>
+              </li>
+              <li class="card-certificado">
+                <div class="certificado-imagem certificado-imagem-topo">
+                  <img
+                    src="assets/certificados/assistencia-de-ensino.webp"
+                    alt="Certificado: Assistência de Ensino em Desenvolvimento de Sistemas para a Web"
+                    width="640"
+                    height="905"
+                    loading="lazy"
+                  />
+                  <span class="selo-certificado">Monitoria</span>
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Digital College</span>
+                    <span class="certificado-meta">set — nov/2026 · 192h</span>
+                  </div>
+                  <h3>Assistência de Ensino em Desenvolvimento de Sistemas para a Web</h3>
+                  <p class="certificado-sub">Formação Desenvolvedor Full Stack · Geração Tech 4.0</p>
+                  <!-- O PDF original tem dados pessoais (CPF), por isso não é publicado -->
+                  <p class="certificado-pedido">Disponível sob pedido</p>
+                </div>
+              </li>
+              <li class="card-certificado">
+                <div class="certificado-imagem">
+                  <img
+                    src="assets/certificados/arquitetura-front-end.webp"
+                    alt="Certificado: Evoluindo a arquitetura front-end: como organizar projetos escaláveis"
+                    width="640"
+                    height="453"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Digital College</span>
+                    <span class="certificado-meta">out/2026 · 3h</span>
+                  </div>
+                  <h3>Evoluindo a arquitetura front-end: como organizar projetos escaláveis</h3>
+                  <p class="certificado-sub">Workshop presencial · Digital Plus Live</p>
+                  <a
+                    href="assets/certificados/arquitetura-front-end.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-codigo-projeto certificado-link"
+                    aria-label="Ver certificado: Evoluindo a arquitetura front-end: como organizar projetos escaláveis (abre em nova aba)"
+                  >
+                    Ver certificado
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </li>
+              <li class="card-certificado">
+                <div class="certificado-imagem">
+                  <img
+                    src="assets/certificados/apis-nodejs.webp"
+                    alt="Certificado: Curso completo de APIs com Node.js, Express + MongoDB, SQL"
+                    width="640"
+                    height="476"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Udemy</span>
+                    <span class="certificado-meta">jun/2026 · 6h</span>
+                  </div>
+                  <h3>Curso completo de APIs com Node.js, Express + MongoDB, SQL</h3>
+                  <p class="certificado-sub">Matheus Fraga</p>
+                  <a
+                    href="https://ude.my/UC-27e5f04b-e7ba-4a24-819f-be8981e7dec4"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-codigo-projeto certificado-link"
+                    aria-label="Ver certificado: Curso completo de APIs com Node.js, Express + MongoDB, SQL (abre em nova aba)"
+                  >
+                    Ver certificado
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </li>
+              <li class="card-certificado">
+                <div class="certificado-imagem">
+                  <img
+                    src="assets/certificados/react-typescript.webp"
+                    alt="Certificado: React JS com TypeScript do zero ao avançado na prática"
+                    width="640"
+                    height="476"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Udemy</span>
+                    <span class="certificado-meta">mai/2026 · 17,5h</span>
+                  </div>
+                  <h3>React JS com TypeScript do zero ao avançado na prática</h3>
+                  <p class="certificado-sub">Matheus Fraga</p>
+                  <a
+                    href="https://ude.my/UC-80dbea9e-d08d-484b-82d6-76f4e6b9be42"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-codigo-projeto certificado-link"
+                    aria-label="Ver certificado: React JS com TypeScript do zero ao avançado na prática (abre em nova aba)"
+                  >
+                    Ver certificado
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </li>
+              <li class="card-certificado">
+                <div class="certificado-imagem">
+                  <img
+                    src="assets/certificados/typescript.webp"
+                    alt="Certificado: TypeScript do básico ao avançado (c/ React, Express)"
+                    width="640"
+                    height="476"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Udemy</span>
+                    <span class="certificado-meta">mar/2026 · 15,5h</span>
+                  </div>
+                  <h3>TypeScript do básico ao avançado (c/ React, Express)</h3>
+                  <p class="certificado-sub">Matheus Battisti · Hora de Codar</p>
+                  <a
+                    href="https://ude.my/UC-79db2684-a63e-4893-b705-bb1b35c7e8bf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-codigo-projeto certificado-link"
+                    aria-label="Ver certificado: TypeScript do básico ao avançado (c/ React, Express) (abre em nova aba)"
+                  >
+                    Ver certificado
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </li>
+              <li class="card-certificado">
+                <div class="certificado-imagem">
+                  <img
+                    src="assets/certificados/javascript.webp"
+                    alt="Certificado: Aprenda JavaScript em 7 dias + projetos reais"
+                    width="640"
+                    height="476"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="certificado-corpo">
+                  <div class="certificado-topo">
+                    <span class="certificado-org">Udemy</span>
+                    <span class="certificado-meta">jan/2026 · 8h</span>
+                  </div>
+                  <h3>Aprenda JavaScript em 7 dias + projetos reais</h3>
+                  <p class="certificado-sub">Andre Iacono</p>
+                  <a
+                    href="https://ude.my/UC-dd22324c-6d92-40c3-8e8f-66c9a1ed8f1f"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-codigo-projeto certificado-link"
+                    aria-label="Ver certificado: Aprenda JavaScript em 7 dias + projetos reais (abre em nova aba)"
+                  >
+                    Ver certificado
+                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- indicadores criados pelo script.js (um por posição) -->
+          <div
+            class="certificados-indicadores"
+            id="certificados-indicadores"
+            aria-label="Escolher posição do carrossel"
+          ></div>
+        </div>
+      </section>
+
       <!-- SEÇÃO PROJETOS -->
       <section
         id="container-projetos"
@@ -730,9 +978,9 @@
         </div>
       </div>
     </footer>
-    <!-- "?v=7": força o navegador a baixar a versão nova do arquivo, em vez
+    <!-- "?v=8": força o navegador a baixar a versão nova do arquivo, em vez
          de usar a antiga guardada no cache. Aumente o número a cada deploy
          que mudar CSS ou JS. -->
-    <script src="js/script.js?v=7"></script>
+    <script src="js/script.js?v=8"></script>
   </body>
 </html>

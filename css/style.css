@@ -479,9 +479,10 @@ main p {
   text-wrap: pretty;
 }
 
-/* ── Habilidades, experiência e projetos: estrutura compartilhada ── */
+/* ── Habilidades, experiência, certificados e projetos: estrutura compartilhada ── */
 #habilidades,
 #experiencia,
+#certificados,
 #container-projetos {
   display: flex;
   justify-content: center;
@@ -492,6 +493,7 @@ main p {
 
 .skills-outer-card,
 .experiencia-outer-card,
+.certificados-outer-card,
 .projects-outer-card {
   display: flex;
   flex-direction: column;
@@ -720,6 +722,225 @@ main p {
 
 .experiencia-atividades li::marker {
   color: var(--cor-accent);
+}
+
+/* ── Certificados (carrossel) ──
+   A lista rola na horizontal com scroll-snap: cada card "encaixa" no
+   começo. No celular dá para arrastar com o dedo; as setas e os
+   indicadores (script.js) só mandam a lista rolar.
+   --por-vez = quantos cards aparecem (1.15 no celular deixa um pedaço
+   do próximo aparecendo, para mostrar que dá para arrastar). */
+.certificados-cabecalho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  text-align: center;
+}
+
+.certificados-setas {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.btn-seta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--cor-primaria-60);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--cor-primaria-rgb), 0.15);
+  color: var(--cor-texto);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    box-shadow var(--transicao-rapida),
+    opacity var(--transicao-rapida);
+}
+
+.btn-seta:hover:not(:disabled) {
+  box-shadow: var(--glow-suave);
+}
+
+.btn-seta:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.certificados-carrossel {
+  width: 100%;
+}
+
+.certificados-lista {
+  --por-vez: 1.15;
+  --gap-cert: 1rem;
+  display: flex;
+  gap: var(--gap-cert);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 0.5rem 0.25rem 1.5rem;
+  list-style: none;
+  scrollbar-width: none; /* esconde a barra (Firefox) */
+}
+
+.certificados-lista::-webkit-scrollbar {
+  display: none; /* esconde a barra (Chrome, Safari) */
+}
+
+.certificados-lista:focus-visible {
+  outline: 2px solid var(--cor-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+
+.card-certificado {
+  /* largura = (100% - espaços entre cards) / quantidade por vez */
+  flex: 0 0
+    calc((100% - (var(--por-vez) - 1) * var(--gap-cert)) / var(--por-vez));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border: var(--borda-card);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-glass);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+}
+
+.certificado-imagem {
+  position: relative;
+  padding: 0.85rem 0.85rem 0;
+}
+
+.certificado-imagem img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+}
+
+/* certificados em pé ou com o título no alto: mostra a parte de cima */
+.certificado-imagem-topo img {
+  object-position: center top;
+}
+
+.selo-certificado {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-btn);
+  color: var(--cor-texto);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.certificado-corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem 1.4rem;
+}
+
+.certificado-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.certificado-org {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--cor-primaria-60);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--cor-primaria-rgb), 0.15);
+  color: #e9d5ff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.certificado-meta {
+  color: var(--cor-texto-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.card-certificado h3 {
+  color: var(--cor-texto);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* flex-grow: empurra o botão para o fim do card (todos alinhados) */
+.certificado-sub {
+  flex-grow: 1;
+  color: var(--cor-texto-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.certificado-link {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.certificado-pedido {
+  padding: 0.65rem 0.5rem;
+  border: 1px dashed var(--cor-primaria-40);
+  border-radius: var(--radius-sm);
+  color: var(--cor-texto-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.certificados-indicadores {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.indicador {
+  position: relative;
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: rgba(var(--cor-primaria-rgb), 0.35);
+  cursor: pointer;
+  transition:
+    width 0.25s,
+    background 0.25s;
+}
+
+/* área de toque maior que a bolinha */
+.indicador::after {
+  content: "";
+  position: absolute;
+  inset: -0.6rem -0.3rem;
+}
+
+.indicador[aria-current="true"] {
+  width: 1.75rem;
+  background: var(--cor-primaria);
 }
 
 /* ── Projetos ── */
@@ -1124,6 +1345,7 @@ footer {
    "segurar" no JS) */
 #habilidades,
 #experiencia,
+#certificados,
 #container-projetos {
   margin-top: var(--espaco-empilhar);
 }
@@ -1132,6 +1354,7 @@ footer {
    anterior e vão cobrindo ela. Habilidades fica sem fundo: o "Sobre mim"
    some sozinho, no lugar. */
 #experiencia,
+#certificados,
 #container-projetos {
   background: var(--gradient-cobrir);
 }
@@ -1158,7 +1381,8 @@ footer {
    tudo aparece direto, as seções rolam normalmente (sem travar e
    encolher) e os espaços extras do empilhamento somem. */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  .certificados-lista {
     scroll-behavior: auto;
   }
 

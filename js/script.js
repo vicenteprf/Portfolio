@@ -65,7 +65,7 @@ function alternarShow(entries) {
 // disparar a animação (20% nesse caso)
 const myObserver = new IntersectionObserver(alternarShow, { threshold: 0.2 });
 
-// Observador das seções de habilidades, experiência e projetos, para a animação começar
+// Observador das seções de habilidades, experiência, certificados e projetos, para a animação começar
 // mais tarde.
 // rootMargin encolhe a "tela" que o observer considera: com -15% embaixo,
 // a seção só conta como visível quando o topo dela passa de 85% da altura
@@ -91,6 +91,7 @@ secao.forEach((element) => {
     return;
   } else if (
     element.id === "experiencia" ||
+    element.id === "certificados" ||
     element.id === "container-projetos"
   ) {
     observerTardio.observe(element);
@@ -101,7 +102,7 @@ secao.forEach((element) => {
 
 // ============================================================
 // EFEITO DE EMPILHAMENTO (o site todo)
-// Sobre mim → Habilidades → Experiência → Projetos → Contato
+// Sobre mim → Habilidades → Experiência → Certificados → Projetos → Contato
 // (a apresentação fica de fora: é uma seção normal, que rola para cima)
 // Cada seção trava no lugar (position: sticky, classe .empilhar no CSS).
 // Conforme a pessoa rola, ela vai encolhendo e sumindo enquanto a próxima
@@ -148,6 +149,14 @@ const pilha = [
     // Experiência: mesmo efeito da habilidades. No celular ela é mais alta
     // que a tela, então trava com o fim encostado embaixo (ver topoFixo)
     secao: document.getElementById("experiencia"),
+    proxima: document.getElementById("certificados"),
+    comecarAoTravar: true,
+    fimEm: 0.4,
+    segurar: 0.4,
+  },
+  {
+    // Certificados: mesmo efeito da experiência
+    secao: document.getElementById("certificados"),
     proxima: document.getElementById("container-projetos"),
     comecarAoTravar: true,
     fimEm: 0.4,
@@ -374,3 +383,118 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     history.replaceState(null, "", link.getAttribute("href"));
   });
 });
+
+// ============================================================
+// CARROSSEL DE CERTIFICADOS
+// A lista rola sozinha na horizontal (overflow + scroll-snap no CSS),
+// então no celular já dá para arrastar com o dedo. Aqui o JS só:
+//   - faz as setas rolarem um card para o lado;
+//   - cria os indicadores (bolinhas), um por posição possível;
+//   - atualiza o contador e desliga a seta no começo e no fim.
+// ============================================================
+const listaCertificados = document.getElementById("certificados-lista");
+
+if (listaCertificados) {
+  const btnAnterior = document.getElementById("certificados-anterior");
+  const btnProximo = document.getElementById("certificados-proximo");
+  const contador = document.getElementById("certificados-contador");
+  const areaIndicadores = document.getElementById("certificados-indicadores");
+  const totalCertificados = listaCertificados.children.length;
+
+  // Distância de um card para o próximo (largura do card + espaço entre eles)
+  function passoCarrossel() {
+    const card = listaCertificados.children[0];
+    const gap = parseFloat(getComputedStyle(listaCertificados).columnGap) || 0;
+    return card.offsetWidth + gap;
+  }
+
+  // Quantos cards cabem inteiros na tela (1, 2 ou 3, conforme o CSS)
+  function cardsPorVez() {
+    return Math.max(
+      1,
+      Math.round(listaCertificados.clientWidth / passoCarrossel()),
+    );
+  }
+
+  // Quantas posições existem (com 3 por vez e 7 cards: 5 posições)
+  function totalPosicoes() {
+    return totalCertificados - cardsPorVez() + 1;
+  }
+
+  // Posição atual, calculada pela rolagem da lista. No fim da lista a
+  // rolagem não chega a um passo inteiro, então tratamos o fim à parte.
+  function posicaoAtual() {
+    const fimDaRolagem =
+      listaCertificados.scrollWidth - listaCertificados.clientWidth;
+    if (listaCertificados.scrollLeft >= fimDaRolagem - 2) {
+      return totalPosicoes() - 1;
+    }
+    return Math.round(listaCertificados.scrollLeft / passoCarrossel());
+  }
+
+  function irParaPosicao(posicao) {
+    const limite = totalPosicoes() - 1;
+    const destino = Math.min(Math.max(posicao, 0), limite);
+    listaCertificados.scrollTo({ left: destino * passoCarrossel() });
+  }
+
+  // Recria as bolinhas só quando o número de posições muda (ex.: girar
+  // o celular ou redimensionar a janela)
+  function criarIndicadores() {
+    const quantidade = totalPosicoes();
+    if (areaIndicadores.children.length === quantidade) return;
+
+    areaIndicadores.innerHTML = "";
+    for (let i = 0; i < quantidade; i++) {
+      const bolinha = document.createElement("button");
+      bolinha.type = "button";
+      bolinha.className = "indicador";
+      bolinha.setAttribute("aria-label", `Ir para a posição ${i + 1}`);
+      bolinha.addEventListener("click", () => irParaPosicao(i));
+      areaIndicadores.appendChild(bolinha);
+    }
+  }
+
+  function atualizarCarrossel() {
+    criarIndicadores();
+
+    const atual = posicaoAtual();
+    const porVez = cardsPorVez();
+    const ultima = totalPosicoes() - 1;
+
+    [...areaIndicadores.children].forEach((bolinha, i) => {
+      bolinha.setAttribute("aria-current", i === atual ? "true" : "false");
+    });
+
+    btnAnterior.disabled = atual === 0;
+    btnProximo.disabled = atual === ultima;
+
+    const primeiro = atual + 1;
+    const ultimoVisivel = Math.min(atual + porVez, totalCertificados);
+    contador.textContent =
+      porVez === 1
+        ? `${primeiro} de ${totalCertificados}`
+        : `Mostrando ${primeiro}–${ultimoVisivel} de ${totalCertificados}`;
+  }
+
+  btnAnterior.addEventListener("click", () => irParaPosicao(posicaoAtual() - 1));
+  btnProximo.addEventListener("click", () => irParaPosicao(posicaoAtual() + 1));
+
+  // Atualiza no máximo uma vez por quadro durante a rolagem
+  let quadroCarrossel = false;
+  listaCertificados.addEventListener(
+    "scroll",
+    () => {
+      if (quadroCarrossel) return;
+      quadroCarrossel = true;
+      requestAnimationFrame(() => {
+        atualizarCarrossel();
+        quadroCarrossel = false;
+      });
+    },
+    { passive: true },
+  );
+
+  window.addEventListener("resize", atualizarCarrossel);
+  atualizarCarrossel();
+}
