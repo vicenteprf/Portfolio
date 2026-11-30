@@ -65,7 +65,7 @@ function alternarShow(entries) {
 // disparar a animação (20% nesse caso)
 const myObserver = new IntersectionObserver(alternarShow, { threshold: 0.2 });
 
-// Observador das seções de habilidades e projetos, para a animação começar
+// Observador das seções de habilidades, experiência e projetos, para a animação começar
 // mais tarde.
 // rootMargin encolhe a "tela" que o observer considera: com -15% embaixo,
 // a seção só conta como visível quando o topo dela passa de 85% da altura
@@ -89,7 +89,10 @@ observerTardio.observe(document.getElementById("sobre"));
 secao.forEach((element) => {
   if (element.id === "habilidades") {
     return;
-  } else if (element.id === "container-projetos") {
+  } else if (
+    element.id === "experiencia" ||
+    element.id === "container-projetos"
+  ) {
     observerTardio.observe(element);
   } else {
     myObserver.observe(element);
@@ -98,7 +101,7 @@ secao.forEach((element) => {
 
 // ============================================================
 // EFEITO DE EMPILHAMENTO (o site todo)
-// Sobre mim → Habilidades → Projetos → Contato
+// Sobre mim → Habilidades → Experiência → Projetos → Contato
 // (a apresentação fica de fora: é uma seção normal, que rola para cima)
 // Cada seção trava no lugar (position: sticky, classe .empilhar no CSS).
 // Conforme a pessoa rola, ela vai encolhendo e sumindo enquanto a próxima
@@ -129,10 +132,10 @@ const pilha = [
   },
   {
     secao: document.getElementById("habilidades"),
-    proxima: document.getElementById("container-projetos"),
+    proxima: document.getElementById("experiencia"),
     // Mesmo efeito do "Sobre mim": fica parada e nítida por 40% da altura
-    // da tela depois de travar (projetos tem margin-top: 40vh no CSS) e
-    // termina de sumir quando o topo de projetos chega em 40% da tela
+    // da tela depois de travar (experiência tem margin-top: 40vh no CSS) e
+    // termina de sumir quando o topo da experiência chega em 40% da tela
     comecarAoTravar: true,
     fimEm: 0.4,
     segurar: 0.4,
@@ -140,6 +143,15 @@ const pilha = [
     // tela (assim ela aparece já ocupando a tela). Numa tela muito alta,
     // onde ela trava antes disso, entra no momento em que trava.
     entrarEm: 0.15,
+  },
+  {
+    // Experiência: mesmo efeito da habilidades. No celular ela é mais alta
+    // que a tela, então trava com o fim encostado embaixo (ver topoFixo)
+    secao: document.getElementById("experiencia"),
+    proxima: document.getElementById("container-projetos"),
+    comecarAoTravar: true,
+    fimEm: 0.4,
+    segurar: 0.4,
   },
   {
     secao: document.getElementById("container-projetos"),

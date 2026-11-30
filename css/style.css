@@ -479,8 +479,9 @@ main p {
   text-wrap: pretty;
 }
 
-/* ── Habilidades e projetos: estrutura compartilhada ── */
+/* ── Habilidades, experiência e projetos: estrutura compartilhada ── */
 #habilidades,
+#experiencia,
 #container-projetos {
   display: flex;
   justify-content: center;
@@ -490,6 +491,7 @@ main p {
 }
 
 .skills-outer-card,
+.experiencia-outer-card,
 .projects-outer-card {
   display: flex;
   flex-direction: column;
@@ -603,6 +605,122 @@ main p {
 .docker     { --skill-color: #2496ed; --skill-rgb: 36, 150, 237; }
 .jest       { --skill-color: #c21325; --skill-rgb: 194, 19, 37; }
 .supertest  { --skill-color: #22c55e; --skill-rgb: 34, 197, 94; }
+
+/* ── Experiência (linha do tempo) ──
+   Cada item tem uma bolinha (::after) e um pedaço da linha (::before) que
+   desce até a bolinha do próximo. O último item não tem linha.
+   --bolinha e --gap-timeline são usadas nas contas de posição. */
+.timeline {
+  --bolinha: 1.1rem;
+  --gap-timeline: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-timeline);
+  width: 100%;
+  max-width: 55rem;
+  list-style: none;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: calc(var(--bolinha) + 1rem);
+}
+
+/* bolinha: vazada nos cargos anteriores */
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  left: 0;
+  width: var(--bolinha);
+  height: var(--bolinha);
+  border: 2px solid var(--cor-primaria);
+  border-radius: 50%;
+  background: var(--cor-fundo);
+}
+
+/* cargo mais recente: bolinha preenchida e acesa */
+.timeline-item-atual::after {
+  background: var(--cor-primaria);
+  box-shadow:
+    0 0 0 5px rgba(var(--cor-primaria-rgb), 0.25),
+    0 0 24px var(--cor-primaria-60);
+}
+
+/* linha: do centro desta bolinha até a bolinha do próximo item */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 1.6rem;
+  bottom: calc(var(--gap-timeline) * -1 - 1.6rem);
+  left: calc(var(--bolinha) / 2 - 1px);
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    var(--cor-primaria),
+    var(--cor-primaria-40)
+  );
+}
+
+.timeline-item:last-child::before {
+  display: none;
+}
+
+.card-experiencia {
+  padding: 1.25rem;
+  border: var(--borda-card);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.card-experiencia-topo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-experiencia h3 {
+  color: var(--cor-texto);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.experiencia-empresa {
+  margin-top: 0.3rem;
+  color: var(--cor-accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* período em formato de pill, como as tags dos projetos */
+.experiencia-periodo {
+  align-self: flex-start;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--cor-primaria-60);
+  border-radius: var(--radius-pill);
+  background: rgba(var(--cor-primaria-rgb), 0.15);
+  color: #e9d5ff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.experiencia-atividades {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1.1rem;
+  padding-left: 1.1rem;
+  color: var(--cor-texto-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.experiencia-atividades li::marker {
+  color: var(--cor-accent);
+}
 
 /* ── Projetos ── */
 .container-projeto {
@@ -1001,15 +1119,19 @@ footer {
   min-height: 100svh; /* altura da tela sem a barra do navegador */
 }
 
-/* Espaço antes da habilidades e de projetos: enquanto a pessoa rola por
-   ele, a seção anterior fica parada e nítida (ver "segurar" no JS) */
+/* Espaço antes da habilidades, da experiência e de projetos: enquanto a
+   pessoa rola por ele, a seção anterior fica parada e nítida (ver
+   "segurar" no JS) */
 #habilidades,
+#experiencia,
 #container-projetos {
   margin-top: var(--espaco-empilhar);
 }
 
-/* Fundo em projetos, que sobe por cima da habilidades e vai cobrindo ela.
-   Habilidades fica sem fundo: o "Sobre mim" some sozinho, no lugar. */
+/* Fundo na experiência e em projetos, que sobem por cima da seção
+   anterior e vão cobrindo ela. Habilidades fica sem fundo: o "Sobre mim"
+   some sozinho, no lugar. */
+#experiencia,
 #container-projetos {
   background: var(--gradient-cobrir);
 }

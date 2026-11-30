@@ -91,8 +91,8 @@
       href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=6" />
-    <link rel="stylesheet" href="css/responsive.css?v=6" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
+    <link rel="stylesheet" href="css/responsive.css?v=7" />
 
     <!-- Sem JavaScript as animações de entrada nunca rodam e o conteúdo
          ficaria invisível (opacity: 0). Aqui ele aparece normalmente. -->
@@ -330,6 +330,104 @@
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- SEÇÃO EXPERIÊNCIA -->
+      <section
+        id="experiencia"
+        class="secao empilhar"
+        aria-labelledby="titulo-experiencia"
+        tabindex="-1"
+      >
+        <div class="experiencia-outer-card">
+          <h2 id="titulo-experiencia" class="titulo-secao">Experiência</h2>
+
+          <!-- Linha do tempo: do cargo mais recente para o mais antigo.
+               <ol> porque a ordem importa; a linha e as bolinhas são
+               desenhadas no CSS (::before e ::after de cada item) -->
+          <ol class="timeline">
+            <li class="timeline-item timeline-item-atual">
+              <article class="card-experiencia">
+                <div class="card-experiencia-topo">
+                  <div>
+                    <h3>Encarregado de Movimentação e Armazenagem</h3>
+                    <p class="experiencia-empresa">Grupo Laredo</p>
+                  </div>
+                  <p class="experiencia-periodo">
+                    <time datetime="2024-08">ago/2024</time> —
+                    <time datetime="2025-08">ago/2025</time>
+                  </p>
+                </div>
+                <ul class="experiencia-atividades">
+                  <li>Liderança de equipe operacional de 16 colaboradores, focada no cumprimento de metas e otimização de rotinas.</li>
+                  <li>Mapeamento e padronização de processos para melhoria contínua da operação.</li>
+                  <li>Análise de indicadores (KPIs) para acompanhamento e suporte à tomada de decisão.</li>
+                  <li>Acompanhamento de metas.</li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="timeline-item">
+              <article class="card-experiencia">
+                <div class="card-experiencia-topo">
+                  <div>
+                    <h3>Analista de Logística Reversa</h3>
+                    <p class="experiencia-empresa">Grupo Laredo</p>
+                  </div>
+                  <p class="experiencia-periodo">
+                    <time datetime="2023-04">abr/2023</time> —
+                    <time datetime="2024-08">ago/2024</time>
+                  </p>
+                </div>
+                <ul class="experiencia-atividades">
+                  <li>Análise de dados e elaboração de indicadores de desempenho em logística reversa.</li>
+                  <li>Controle e estruturação de processos logísticos voltados para eficiência operacional.</li>
+                  <li>Padronização de processos.</li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="timeline-item">
+              <article class="card-experiencia">
+                <div class="card-experiencia-topo">
+                  <div>
+                    <h3>Assistente de Logística</h3>
+                    <p class="experiencia-empresa">Grupo Laredo</p>
+                  </div>
+                  <p class="experiencia-periodo">
+                    <time datetime="2022-02">fev/2022</time> —
+                    <time datetime="2023-04">abr/2023</time>
+                  </p>
+                </div>
+                <ul class="experiencia-atividades">
+                  <li>Executei e controlei as rotinas de logística reversa, com conferência física e no sistema.</li>
+                  <li>Apoiei o controle de estoque reverso e os inventários, mantendo a acuracidade das informações.</li>
+                  <li>Registrei as operações em ERP/WMS e Excel, garantindo rastreabilidade dos lançamentos.</li>
+                </ul>
+              </article>
+            </li>
+
+            <li class="timeline-item">
+              <article class="card-experiencia">
+                <div class="card-experiencia-topo">
+                  <div>
+                    <h3>Estagiário de Logística</h3>
+                    <p class="experiencia-empresa">Grupo Laredo</p>
+                  </div>
+                  <p class="experiencia-periodo">
+                    <time datetime="2021-08">ago/2021</time> —
+                    <time datetime="2022-01">jan/2022</time>
+                  </p>
+                </div>
+                <ul class="experiencia-atividades">
+                  <li>Apoio às atividades de armazenagem, movimentação e controle de estoque.</li>
+                  <li>Auxílio na gestão de estoque e documentação.</li>
+                  <li>Organização de documentação logística e registros sistêmicos.</li>
+                </ul>
+              </article>
+            </li>
+          </ol>
         </div>
       </section>
 
@@ -632,9 +730,9 @@
         </div>
       </div>
     </footer>
-    <!-- "?v=6": força o navegador a baixar a versão nova do arquivo, em vez
+    <!-- "?v=7": força o navegador a baixar a versão nova do arquivo, em vez
          de usar a antiga guardada no cache. Aumente o número a cada deploy
          que mudar CSS ou JS. -->
-    <script src="js/script.js?v=6"></script>
+    <script src="js/script.js?v=7"></script>
   </body>
 </html>

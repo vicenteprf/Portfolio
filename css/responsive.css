@@ -9,7 +9,8 @@
               apresentação mais larga, habilidades com 4 por linha
      640px  — projetos em 2 colunas (destaque na linha toda); cards de habilidade um pouco maiores
      768px  — tablet: mais espaço entre seções, habilidades com 6 por
-              linha (ainda compactas), contato em grade
+              linha (ainda compactas), contato em grade, cards de
+              experiência maiores
      960px  — apresentação com mais espaço nas laterais; cards de
               habilidade no tamanho cheio, 4 por linha
      1080px — habilidades com 6 por linha; projetos em 3 colunas
@@ -142,6 +143,40 @@
 
   .footer-card-centered {
     padding: 4.5rem 3rem 2.5rem;
+  }
+
+  /* experiência: card mais espaçoso, cargo e período na mesma linha */
+  .timeline-item {
+    padding-left: calc(var(--bolinha) + 1.75rem);
+  }
+
+  .timeline-item::after,
+  .timeline-item::before {
+    top: 2.1rem;
+  }
+
+  .timeline-item::before {
+    bottom: calc(var(--gap-timeline) * -1 - 2.1rem);
+  }
+
+  .card-experiencia {
+    padding: 1.75rem 2rem;
+  }
+
+  .card-experiencia-topo {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+  }
+
+  .card-experiencia h3 {
+    font-size: 1.2rem;
+  }
+
+  .experiencia-atividades {
+    font-size: 0.95rem;
   }
 
   /* contato em grade: e-mail na linha de cima, redes sociais embaixo */
