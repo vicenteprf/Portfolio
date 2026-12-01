@@ -224,7 +224,7 @@
   /* contato em grade: e-mail na linha de cima, redes sociais embaixo */
   .footer-buttons-container {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     width: min(100%, 36rem);
   }
 

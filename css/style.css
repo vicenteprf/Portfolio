@@ -249,9 +249,11 @@ button:focus-visible {
   color: var(--cor-texto);
 }
 
-/* Botão "Vamos conversar": só contorno (aparece a partir de 600px) */
+/* Botão "Vamos conversar" (WhatsApp): só contorno, aparece a partir de 600px */
 .btn-header-contato {
   display: none;
+  align-items: center;
+  gap: 0.5rem;
   padding: 0.6rem 1.1rem;
   border: 1px solid var(--cor-primaria);
   border-radius: var(--radius-pill);
