@@ -221,29 +221,52 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 1.5rem;
-  background: linear-gradient(
-    to bottom,
-    var(--cor-primaria) -10%,
-    var(--cor-fundo)
-  );
-  text-transform: uppercase;
+  gap: 1rem;
+  /* pílula flutuante: solta do topo e das laterais */
+  margin: 0.9rem 1rem 0;
+  padding: 0.25rem 0.25rem 0.25rem 0.9rem;
+  border: var(--borda-card);
+  border-radius: var(--radius-pill);
+  background: var(--cor-surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .site-header img {
-  width: 4.2rem;
+  display: block;
+  width: 2.75rem;
   height: auto;
 }
 
 .site-header a {
   color: var(--cor-texto-nav);
   text-decoration: none;
-  transition: color var(--transicao);
+  transition:
+    color var(--transicao-rapida),
+    background var(--transicao-rapida);
 }
 
 .site-header a:hover {
   color: var(--cor-texto);
-  font-weight: 600;
+}
+
+/* Botão "Vamos conversar": só contorno (aparece a partir de 600px) */
+.btn-header-contato {
+  display: none;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--cor-primaria);
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.site-header .btn-header-contato {
+  color: var(--cor-accent);
+}
+
+.site-header .btn-header-contato:hover {
+  background: var(--bg-hover-roxo);
+  color: var(--cor-primaria-hover);
 }
 
 /* Botão hambúrguer (some a partir de 600px).
@@ -257,9 +280,10 @@ button:focus-visible {
   width: 2.75rem;
   height: 2.75rem;
   border: none;
-  background: transparent;
-  color: var(--cor-texto);
-  font-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: var(--cor-texto-botao);
+  font-size: 1.25rem;
   cursor: pointer;
 }
 
