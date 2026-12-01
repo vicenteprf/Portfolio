@@ -7,44 +7,65 @@
    Ordem do arquivo:
      1. Tokens (variáveis)
      2. Base (reset, body, acessibilidade)
-     3. Componentes reutilizáveis (cards e botões)
+     3. Componentes reutilizáveis (cards, etiquetas e botões)
      4. Layout e seções (header, main, apresentação, sobre,
-        habilidades, projetos, footer)
+        habilidades, experiência, certificados, projetos, footer)
      5. Efeitos de rolagem (entrada e empilhamento)
+
+   Regra de ouro: cor, raio, sombra e transição sempre por token.
+   Para mudar a paleta do site, basta mexer no bloco 1.
    ============================================================ */
 
 /* ============================================================
    1. TOKENS
    ============================================================ */
 :root {
-  /* ── Cores ── */
+  /* ── Paleta ──
+     Os "-rgb" existem para montar transparências com rgba() */
   --cor-fundo: #000633;
+  --cor-fundo-rgb: 0, 6, 51;
   --cor-surface: #0a1a6a; /* fundo de cards */
   --cor-surface-deep: #11247a; /* fundo dos cards "glass" */
+  --cor-surface-escura: #071352; /* início do degradê atrás da foto */
+
   --cor-primaria: #22d3ee;
-  --cor-primaria-rgb: 34, 211, 238; /* para usar com rgba() */
-  --cor-primaria-60: rgba(var(--cor-primaria-rgb), 0.6);
-  --cor-primaria-40: rgba(var(--cor-primaria-rgb), 0.4);
+  --cor-primaria-rgb: 34, 211, 238;
   --cor-primaria-hover: #67e8f9;
-  --cor-violeta-rgb: 34, 211, 238; /* sombra dos botões com degradê */
-  --cor-accent: #22d3ee; /* texto/ícone de destaque */
+  --cor-primaria-escura: #06b6d4; /* fim do degradê dos botões */
+  --cor-accent: var(--cor-primaria); /* texto/ícone de destaque */
+
   --cor-texto: #eaf6ff;
   --cor-texto-botao: #000633; /* texto sobre botões em ciano */
-  --cor-texto-suave: #9ab0d6;
-  --cor-texto-muted: #9ab0d6; /* descrições */
-  --cor-texto-nav: #9ab0d6;
+  --cor-texto-suave: #9ab0d6; /* descrições, subtítulos e menu */
+  --cor-texto-etiqueta: #a5f3fc; /* texto das etiquetas ciano */
   --cor-muted-dark: #7a8fb8; /* copyright */
 
+  /* ── Transparências da cor primária (do mais fraco ao mais forte) ── */
+  --cor-primaria-15: rgba(var(--cor-primaria-rgb), 0.15);
+  --cor-primaria-18: rgba(var(--cor-primaria-rgb), 0.18);
+  --cor-primaria-25: rgba(var(--cor-primaria-rgb), 0.25);
+  --cor-primaria-30: rgba(var(--cor-primaria-rgb), 0.3);
+  --cor-primaria-35: rgba(var(--cor-primaria-rgb), 0.35);
+  --cor-primaria-40: rgba(var(--cor-primaria-rgb), 0.4);
+  --cor-primaria-60: rgba(var(--cor-primaria-rgb), 0.6);
+
   /* ── Fundos ── */
+  --bg-hover: var(--cor-primaria-15);
+  --bg-etiqueta: var(--cor-primaria-15);
+  --bg-sutil: rgba(255, 255, 255, 0.03); /* pills e botões de contorno */
   --bg-card-glass:
-    radial-gradient(
-      circle at 50% 10%,
-      rgba(var(--cor-primaria-rgb), 0.15),
-      transparent 70%
-    ),
+    radial-gradient(circle at 50% 10%, var(--cor-primaria-15), transparent 70%),
     var(--cor-surface-deep);
-  --bg-hover-roxo: rgba(var(--cor-primaria-rgb), 0.15);
-  --gradient-btn: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
+  --gradient-btn: linear-gradient(
+    135deg,
+    var(--cor-primaria) 0%,
+    var(--cor-primaria-escura) 100%
+  );
+  --gradient-texto: linear-gradient(
+    135deg,
+    var(--cor-primaria-hover) 0%,
+    var(--cor-primaria) 100%
+  );
   /* fundo das seções que sobem por cima de outra (borda de cima suave) */
   --gradient-cobrir: linear-gradient(
     to bottom,
@@ -53,15 +74,17 @@
   );
 
   /* ── Bordas ── */
-  --borda-card: 1px solid rgba(var(--cor-primaria-rgb), 0.35);
+  --borda-card: 1px solid var(--cor-primaria-35);
+  --borda-etiqueta: 1px solid var(--cor-primaria-60);
 
   /* ── Tipografia fluida ──
      clamp(mínimo, valor que cresce com a tela, máximo): o texto cresce
      junto com a largura e chega no tamanho do desktop até 1100px */
   --fonte-base: "Montserrat", sans-serif;
   --fs-hero: clamp(1.5rem, 0.45rem + 3vw, 2.5rem); /* saudação */
-  --fs-subtitulo: clamp(1.5rem, 0.45rem + 3vw, 2.5rem); /* subtítulos */
-  --fs-body: clamp(1rem, 0.8rem + 0.9vw, 1.3rem); /* texto do "Sobre mim" (3 parágrafos) */
+  --fs-subtitulo: var(--fs-hero); /* subtítulos (mesma escala da saudação) */
+  --fs-body: clamp(1rem, 0.8rem + 0.9vw, 1.3rem); /* texto do "Sobre mim" */
+  --fs-etiqueta: 0.72rem; /* pills, selos e nomes de habilidade */
 
   /* ── Raios ── */
   --radius-sm: 0.6rem;
@@ -76,21 +99,26 @@
   --transicao-rapida: 0.2s;
   --transicao-card:
     transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  /* entrada das seções (ver bloco 5) */
+  --transicao-entrada: opacity 0.6s, filter 0.6s, transform 0.6s;
+  --transicao-entrada-suave: opacity 0.6s, filter 0.6s, transform 0.6s ease-out;
 
   /* ── Sombras ── */
   --glow-suave: 0 0 0.5rem var(--cor-primaria), 0 0 3rem var(--cor-primaria-40);
   --glow-borda:
     0 0 20px var(--cor-primaria), 0 0 50px var(--cor-primaria-60),
     0 0 90px var(--cor-primaria-40);
-  --glow-card-hover: 0 10px 25px rgba(var(--cor-primaria-rgb), 0.25);
+  --glow-card-hover: 0 10px 25px var(--cor-primaria-25);
   --shadow-card:
-    0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(var(--cor-primaria-rgb), 0.15);
+    0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px var(--cor-primaria-15);
+  --shadow-flutuante: 0 12px 32px rgba(0, 0, 0, 0.35); /* header */
 
   /* ── Layout (valores do celular; aumentam no responsive.css) ── */
   --max-content: 72rem;
+  --area-toque: 2.75rem; /* 44px: tamanho mínimo recomendado para dedos */
   --gap-secoes: 3rem; /* espaço entre as seções do <main> */
-  --padding-secao: 3rem 0; /* habilidades e projetos */
-  --padding-bloco: 1.5rem 0; /* caixa interna de habilidades e projetos */
+  --padding-secao: 3rem 0; /* habilidades, experiência, certificados e projetos */
+  --padding-bloco: 1.5rem 0; /* caixa interna dessas seções */
   --espaco-empilhar: 40vh; /* tempo que uma seção fica parada (ver efeitos) */
 }
 
@@ -162,6 +190,15 @@ button:focus-visible {
   border: 0;
 }
 
+/* Listas usadas como grade de cards ou pills: sem marcador */
+.nav-menu ul,
+.container-icones-new,
+.timeline,
+.certificados-lista,
+.tecnologias-new {
+  list-style: none;
+}
+
 /* ============================================================
    3. COMPONENTES REUTILIZÁVEIS
    ============================================================ */
@@ -175,6 +212,23 @@ button:focus-visible {
   transition: var(--transicao-card);
 }
 
+/* ── Card "glass": fundo com brilho no topo e sombra profunda ──
+   Os de seção (sobre mim e contato) têm borda própria; os de conteúdo
+   (experiência e certificados) usam a borda e o raio padrão de card */
+.section-sobre-mim,
+.footer-card-centered,
+.card-experiencia,
+.card-certificado {
+  background: var(--bg-card-glass);
+  box-shadow: var(--shadow-card);
+}
+
+.card-experiencia,
+.card-certificado {
+  border: var(--borda-card);
+  border-radius: var(--radius-lg);
+}
+
 /* Efeitos de hover só em quem tem mouse: no celular o "hover" fica
    preso depois do toque. (hover: hover) = aparelho com mouse/trackpad */
 @media (hover: hover) {
@@ -184,18 +238,24 @@ button:focus-visible {
   }
 }
 
-/* ── Card "glass" com brilho roxo (sobre mim e contato) ── */
-.section-sobre-mim,
-.footer-card-centered {
-  background: var(--bg-card-glass);
-  box-shadow: var(--shadow-card);
+/* ── Etiqueta ciano (período, instituição, selo de destaque) ──
+   Cada uso define só o próprio espaçamento, tamanho e peso */
+.experiencia-periodo,
+.certificado-org,
+.selo-destaque {
+  border: var(--borda-etiqueta);
+  border-radius: var(--radius-pill);
+  background: var(--bg-etiqueta);
+  color: var(--cor-texto-etiqueta);
+  font-weight: 700;
 }
 
 /* ── Botões ──
-   Primário: degradê roxo (Ver projeto, e-mail)
+   Primário: degradê ciano (Ver projeto, e-mail, currículo)
    Contorno: fundo quase transparente com borda (Código, redes sociais) */
 .btn-ver-projeto,
-.btn-primary-email {
+.btn-primary-email,
+.acoes-apresentacao .btn-curriculo {
   background: var(--gradient-btn);
   color: var(--cor-texto-botao);
 }
@@ -207,7 +267,7 @@ button:focus-visible {
 
 .btn-codigo-projeto:hover,
 .btn-outline:hover {
-  background: var(--bg-hover-roxo);
+  background: var(--bg-hover);
   border-color: var(--cor-primaria-hover);
 }
 
@@ -228,17 +288,17 @@ button:focus-visible {
   border: var(--borda-card);
   border-radius: var(--radius-pill);
   background: var(--cor-surface);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-flutuante);
 }
 
 .site-header img {
   display: block;
-  width: 2.75rem;
+  width: var(--area-toque);
   height: auto;
 }
 
 .site-header a {
-  color: var(--cor-texto-nav);
+  color: var(--cor-texto-suave);
   text-decoration: none;
   transition:
     color var(--transicao-rapida),
@@ -249,25 +309,23 @@ button:focus-visible {
   color: var(--cor-texto);
 }
 
-/* Botão "Vamos conversar" (WhatsApp): só contorno, aparece a partir de 600px */
-.btn-header-contato {
+/* Botão "Vamos conversar" (WhatsApp): só contorno, aparece a partir de 600px.
+   Prefixo .site-header para vencer a cor de ".site-header a" */
+.site-header .btn-header-contato {
   display: none;
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 1.1rem;
   border: 1px solid var(--cor-primaria);
   border-radius: var(--radius-pill);
+  color: var(--cor-accent);
   font-size: 0.85rem;
   font-weight: 700;
   white-space: nowrap;
 }
 
-.site-header .btn-header-contato {
-  color: var(--cor-accent);
-}
-
 .site-header .btn-header-contato:hover {
-  background: var(--bg-hover-roxo);
+  background: var(--bg-hover);
   color: var(--cor-primaria-hover);
 }
 
@@ -278,9 +336,8 @@ button:focus-visible {
   z-index: 200;
   display: grid;
   place-items: center;
-  /* área de toque de 44px (recomendado para dedos) */
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--area-toque);
+  height: var(--area-toque);
   border: none;
   border-radius: 50%;
   background: var(--cor-primaria);
@@ -297,7 +354,7 @@ button:focus-visible {
   display: none;
   justify-content: center;
   align-items: center;
-  background-color: rgba(0, 6, 51, 0.92);
+  background-color: rgba(var(--cor-fundo-rgb), 0.92);
   backdrop-filter: blur(8px);
 }
 
@@ -312,7 +369,6 @@ button:focus-visible {
   justify-content: center;
   gap: 2rem;
   width: min(80%, 22rem);
-  list-style: none;
 }
 
 .nav-menu a {
@@ -424,16 +480,14 @@ main p {
   box-shadow: var(--glow-suave);
 }
 
-/* Currículo: botão principal com o degradê roxo */
+/* Currículo: o degradê vem de "Botões" (bloco 3); aqui só some a borda */
 .acoes-apresentacao .btn-curriculo {
   border-color: transparent;
-  background: var(--gradient-btn);
-  color: var(--cor-texto-botao);
 }
 
 /* Foto de perfil: moldura redonda (.borda) + fundo (::before) + foto */
 .container-img {
-  --moldura: 0.65rem; /* espessura da borda roxa */
+  --moldura: 0.65rem; /* espessura da borda ciano */
   --recuo-fundo: 1rem; /* distância do fundo escuro até a borda */
   position: relative;
   display: grid;
@@ -451,12 +505,13 @@ main p {
   z-index: 1;
   border-radius: 50%;
   background:
-    radial-gradient(
-      circle at 50% 20%,
-      rgba(var(--cor-primaria-rgb), 0.18),
-      transparent 42%
-    ),
-    linear-gradient(145deg, #071352 0%, #000633 58%, #0a1a6a 100%);
+    radial-gradient(circle at 50% 20%, var(--cor-primaria-18), transparent 42%),
+    linear-gradient(
+      145deg,
+      var(--cor-surface-escura) 0%,
+      var(--cor-fundo) 58%,
+      var(--cor-surface) 100%
+    );
   box-shadow: inset 0 -4rem 5rem rgba(0, 0, 0, 0.35);
 }
 
@@ -507,7 +562,9 @@ main p {
   text-wrap: pretty;
 }
 
-/* ── Habilidades, experiência, certificados e projetos: estrutura compartilhada ── */
+/* ── Habilidades, experiência, certificados e projetos: estrutura compartilhada ──
+   margin-top = espaço antes de cada uma: enquanto a pessoa rola por ele,
+   a seção anterior fica parada e nítida (ver "segurar" no JS) */
 #habilidades,
 #experiencia,
 #certificados,
@@ -516,6 +573,7 @@ main p {
   justify-content: center;
   align-items: center;
   width: 100%;
+  margin-top: var(--espaco-empilhar);
   padding: var(--padding-secao);
 }
 
@@ -570,39 +628,40 @@ main p {
   justify-content: center;
   gap: var(--gap);
   width: 100%;
-  list-style: none;
 }
 
+/* O tamanho do card muda nos breakpoints só pelas variáveis abaixo */
 .skill-card-new {
+  --skill-gap: 0.45rem;
+  --skill-padding: 0.8rem 0.4rem;
+  --skill-icone: 1.9rem;
+  --skill-texto: 0.72rem;
   /* largura = (100% - espaços entre cards) / quantidade por linha */
   flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: var(--skill-gap);
   min-width: 0;
-  padding: 0.8rem 0.4rem;
+  padding: var(--skill-padding);
   cursor: pointer;
 }
 
-.skill-card-new i,
-.skill-card-new > span {
-  color: var(--cor-texto);
-  transition: color 0.3s ease;
-}
-
 .skill-card-new i {
-  font-size: 1.9rem;
+  color: var(--cor-texto);
+  font-size: var(--skill-icone);
   transition:
     color 0.3s ease,
     transform 0.3s ease;
 }
 
 .skill-card-new > span {
-  font-size: 0.72rem;
+  color: var(--cor-texto);
+  font-size: var(--skill-texto);
   font-weight: 700;
   text-align: center;
+  transition: color 0.3s ease;
 }
 
 /* Hover com a cor da marca: cada tecnologia só define --skill-color e
@@ -639,28 +698,34 @@ main p {
 /* ── Experiência (linha do tempo) ──
    Cada item tem uma bolinha (::after) e um pedaço da linha (::before) que
    desce até a bolinha do próximo. O último item não tem linha.
-   --bolinha e --gap-timeline são usadas nas contas de posição. */
+   As variáveis abaixo entram nas contas de posição; o responsive.css só
+   troca os valores delas. */
 .timeline {
-  --bolinha: 1.1rem;
-  --gap-timeline: 1.5rem;
+  --bolinha: 1.1rem; /* tamanho da bolinha */
+  --topo-bolinha: 1.6rem; /* distância do topo do card até a bolinha */
+  --recuo-card: 1rem; /* espaço entre a bolinha e o card */
+  --gap-timeline: 1.5rem; /* espaço entre os cards */
   display: flex;
   flex-direction: column;
   gap: var(--gap-timeline);
   width: 100%;
   max-width: 55rem;
-  list-style: none;
 }
 
 .timeline-item {
   position: relative;
-  padding-left: calc(var(--bolinha) + 1rem);
+  padding-left: calc(var(--bolinha) + var(--recuo-card));
+}
+
+.timeline-item::before,
+.timeline-item::after {
+  content: "";
+  position: absolute;
+  top: var(--topo-bolinha);
 }
 
 /* bolinha: vazada nos cargos anteriores */
 .timeline-item::after {
-  content: "";
-  position: absolute;
-  top: 1.6rem;
   left: 0;
   width: var(--bolinha);
   height: var(--bolinha);
@@ -673,16 +738,13 @@ main p {
 .timeline-item-atual::after {
   background: var(--cor-primaria);
   box-shadow:
-    0 0 0 5px rgba(var(--cor-primaria-rgb), 0.25),
+    0 0 0 5px var(--cor-primaria-25),
     0 0 24px var(--cor-primaria-60);
 }
 
 /* linha: do centro desta bolinha até a bolinha do próximo item */
 .timeline-item::before {
-  content: "";
-  position: absolute;
-  top: 1.6rem;
-  bottom: calc(var(--gap-timeline) * -1 - 1.6rem);
+  bottom: calc(var(--gap-timeline) * -1 - var(--topo-bolinha));
   left: calc(var(--bolinha) / 2 - 1px);
   width: 2px;
   background: linear-gradient(
@@ -698,10 +760,6 @@ main p {
 
 .card-experiencia {
   padding: 1.25rem;
-  border: var(--borda-card);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card-glass);
-  box-shadow: var(--shadow-card);
 }
 
 .card-experiencia-topo {
@@ -724,14 +782,10 @@ main p {
   font-weight: 600;
 }
 
-/* período em formato de pill, como as tags dos projetos */
+/* período: etiqueta ciano (bloco 3) */
 .experiencia-periodo {
   align-self: flex-start;
   padding: 0.35rem 0.85rem;
-  border: 1px solid var(--cor-primaria-60);
-  border-radius: var(--radius-pill);
-  background: rgba(var(--cor-primaria-rgb), 0.15);
-  color: #a5f3fc;
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -743,7 +797,7 @@ main p {
   gap: 0.55rem;
   margin-top: 1.1rem;
   padding-left: 1.1rem;
-  color: var(--cor-texto-muted);
+  color: var(--cor-texto-suave);
   font-size: 0.9rem;
   line-height: 1.55;
 }
@@ -776,11 +830,11 @@ main p {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid var(--cor-primaria-60);
+  width: var(--area-toque);
+  height: var(--area-toque);
+  border: var(--borda-etiqueta);
   border-radius: var(--radius-pill);
-  background: rgba(var(--cor-primaria-rgb), 0.15);
+  background: var(--bg-etiqueta);
   color: var(--cor-texto);
   font-size: 1rem;
   cursor: pointer;
@@ -812,7 +866,6 @@ main p {
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   padding: 0.5rem 0.25rem 1.5rem;
-  list-style: none;
   scrollbar-width: none; /* esconde a barra (Firefox) */
 }
 
@@ -826,6 +879,7 @@ main p {
   border-radius: var(--radius-lg);
 }
 
+/* card glass (bloco 3) com sombra própria, mais curta */
 .card-certificado {
   /* largura = (100% - espaços entre cards) / quantidade por vez */
   flex: 0 0
@@ -834,9 +888,6 @@ main p {
   flex-direction: column;
   overflow: hidden;
   scroll-snap-align: start;
-  border: var(--borda-card);
-  border-radius: var(--radius-lg);
-  background: var(--bg-card-glass);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
@@ -890,18 +941,14 @@ main p {
   gap: 0.5rem;
 }
 
+/* instituição: etiqueta ciano (bloco 3) */
 .certificado-org {
   padding: 0.3rem 0.75rem;
-  border: 1px solid var(--cor-primaria-60);
-  border-radius: var(--radius-pill);
-  background: rgba(var(--cor-primaria-rgb), 0.15);
-  color: #a5f3fc;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: var(--fs-etiqueta);
 }
 
 .certificado-meta {
-  color: var(--cor-texto-muted);
+  color: var(--cor-texto-suave);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -916,7 +963,7 @@ main p {
 /* flex-grow: empurra o botão para o fim do card (todos alinhados) */
 .certificado-sub {
   flex-grow: 1;
-  color: var(--cor-texto-muted);
+  color: var(--cor-texto-suave);
   font-size: 0.82rem;
   line-height: 1.5;
 }
@@ -933,7 +980,7 @@ main p {
   padding: 0.65rem 0.5rem;
   border: 1px dashed var(--cor-primaria-40);
   border-radius: var(--radius-sm);
-  color: var(--cor-texto-muted);
+  color: var(--cor-texto-suave);
   font-size: 0.82rem;
   font-weight: 600;
   text-align: center;
@@ -952,7 +999,7 @@ main p {
   padding: 0;
   border: none;
   border-radius: var(--radius-pill);
-  background: rgba(var(--cor-primaria-rgb), 0.35);
+  background: var(--cor-primaria-35);
   cursor: pointer;
   transition:
     width 0.25s,
@@ -1007,18 +1054,15 @@ main p {
     var(--cor-surface-deep);
 }
 
+/* selo "Projeto em destaque": etiqueta ciano (bloco 3) com ícone */
 .selo-destaque {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
   gap: 0.45rem;
   padding: 0.3rem 0.8rem;
-  border: 1px solid var(--cor-primaria-60);
-  border-radius: var(--radius-pill);
-  background: rgba(var(--cor-primaria-rgb), 0.15);
   color: var(--cor-accent);
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: var(--fs-etiqueta);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1063,7 +1107,7 @@ main p {
   height: 2.8rem;
   border: 1px solid var(--cor-primaria-40);
   border-radius: var(--radius-md);
-  background: rgba(var(--cor-primaria-rgb), 0.18);
+  background: var(--cor-primaria-18);
   color: var(--cor-accent);
   font-size: 1.25rem;
 }
@@ -1083,7 +1127,7 @@ main p {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   line-clamp: 4;
-  color: var(--cor-texto-muted);
+  color: var(--cor-texto-suave);
   font-size: 0.88rem;
   line-height: 1.55;
 }
@@ -1093,16 +1137,15 @@ main p {
   flex-wrap: wrap;
   gap: 0.45rem;
   margin-top: auto;
-  list-style: none;
 }
 
 .tech-pill-new {
   padding: 0.3rem 0.75rem;
   border: var(--borda-card);
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.03);
-  color: #eaf6ff;
-  font-size: 0.72rem;
+  background: var(--bg-sutil);
+  color: var(--cor-texto);
+  font-size: var(--fs-etiqueta);
   font-weight: 600;
 }
 
@@ -1132,7 +1175,7 @@ main p {
 }
 
 .btn-ver-projeto {
-  box-shadow: 0 4px 12px rgba(var(--cor-violeta-rgb), 0.3);
+  box-shadow: 0 4px 12px var(--cor-primaria-30);
 }
 
 .btn-ver-projeto:hover {
@@ -1154,7 +1197,8 @@ footer {
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  /* ocupa a tela inteira e sobe por cima do .espaco-empilhamento */
+  /* ocupa a tela inteira e sobe por cima do .espaco-empilhamento
+     (vh antes de svh: navegador sem suporte a svh fica com o vh) */
   min-height: 100vh;
   min-height: 100svh;
   margin-top: -100vh;
@@ -1175,7 +1219,7 @@ footer {
   align-items: center;
   overflow: hidden;
   padding: 3.5rem 1.5rem 2rem;
-  border: 1px solid rgba(var(--cor-primaria-rgb), 0.3);
+  border: 1px solid var(--cor-primaria-30);
   border-radius: var(--radius-xl);
   text-align: center;
 }
@@ -1189,9 +1233,9 @@ footer {
   line-height: 1.2;
 }
 
-/* Texto com degradê roxo */
+/* Texto com degradê ciano */
 .destaque-roxo {
-  background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
+  background: var(--gradient-texto);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -1200,7 +1244,7 @@ footer {
 .footer-subtitle {
   max-width: 32rem;
   margin-bottom: 2.8rem;
-  color: var(--cor-texto-muted);
+  color: var(--cor-texto-suave);
   font-size: clamp(0.9rem, 2.5vw, 1.1rem);
   line-height: 1.6;
 }
@@ -1241,16 +1285,16 @@ footer {
 
 .btn-primary-email {
   border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 4px 15px rgba(var(--cor-violeta-rgb), 0.4);
+  box-shadow: 0 4px 15px var(--cor-primaria-40);
 }
 
 .btn-primary-email:hover {
-  box-shadow: 0 6px 20px rgba(var(--cor-violeta-rgb), 0.6);
+  box-shadow: 0 6px 20px var(--cor-primaria-60);
 }
 
 .btn-outline {
   border: var(--borda-card);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--bg-sutil);
 }
 
 .footer-centered-bottom {
@@ -1279,10 +1323,7 @@ footer {
   opacity: 0;
   filter: blur(0.4rem);
   transform: translate(var(--entrada-x), var(--entrada-y));
-  transition:
-    opacity 0.6s,
-    filter 0.6s,
-    transform 0.6s;
+  transition: var(--transicao-entrada);
 }
 
 .secao.show > *,
@@ -1296,37 +1337,31 @@ footer {
     transform var(--transicao);
 }
 
-/* Habilidades: entra da esquerda, mais devagar */
+/* Entradas na horizontal: habilidades pela esquerda; projetos e
+   "Sobre mim" pela direita. No "Sobre mim" o movimento fica na própria
+   seção porque ela é o card; como é só horizontal, não pisca */
+#habilidades > *,
+#container-projetos > *,
+#sobre {
+  --entrada-y: 0px;
+}
+
 #habilidades > * {
   --entrada-x: -40px;
-  --entrada-y: 0px;
 }
 
-#habilidades.show > * {
-  transition:
-    opacity 0.6s,
-    filter 0.6s,
-    transform 0.6s ease-out;
-}
-
-/* Projetos: entra da direita */
 #container-projetos > * {
   --entrada-x: 40px;
-  --entrada-y: 0px;
 }
 
-/* Sobre mim: entra da direita. Aqui o movimento fica na própria seção
-   porque ela é o card; como é só horizontal, não causa o pisca-pisca */
 #sobre {
   --entrada-x: 60px;
-  --entrada-y: 0px;
 }
 
+/* Habilidades e "Sobre mim" aparecem mais devagar */
+#habilidades.show > *,
 #sobre.show {
-  transition:
-    opacity 0.6s,
-    filter 0.6s,
-    transform 0.6s ease-out;
+  transition: var(--transicao-entrada-suave);
 }
 
 /* Ao pular para uma seção pelo menu, o JS coloca esta classe no <html>
@@ -1343,7 +1378,8 @@ footer {
      --topo-fixo: onde a seção trava
      --origem-y:  ponto de onde ela encolhe (centro da parte visível)
      --progresso: 0 (próxima seção ainda embaixo) até 1 (seção sumiu)
-   Cada seção seguinte vem depois no HTML, então fica por cima da anterior. */
+   Cada seção seguinte vem depois no HTML, então fica por cima da anterior.
+   O espaço antes de cada seção (margin-top) está na estrutura compartilhada. */
 .empilhar {
   position: sticky;
   top: var(--topo-fixo, 0px);
@@ -1355,8 +1391,8 @@ footer {
 }
 
 /* Sobre mim: o empilhamento fica no div que envolve a seção, porque a
-   seção já usa transform/opacity na entrada (com transition) */
-/* No celular e tablet o "Sobre mim" ocupa a tela inteira, com o card no
+   seção já usa transform/opacity na entrada (com transition).
+   No celular e tablet o "Sobre mim" ocupa a tela inteira, com o card no
    meio. Assim, quando ele trava (ou ao clicar em "Sobre mim" no menu),
    só ele aparece na tela, sem um pedaço da apresentação em cima.
    No desktop volta ao tamanho do card (ver responsive.css, 1100px). */
@@ -1368,19 +1404,9 @@ footer {
   min-height: 100svh; /* altura da tela sem a barra do navegador */
 }
 
-/* Espaço antes da habilidades, da experiência e de projetos: enquanto a
-   pessoa rola por ele, a seção anterior fica parada e nítida (ver
-   "segurar" no JS) */
-#habilidades,
-#experiencia,
-#certificados,
-#container-projetos {
-  margin-top: var(--espaco-empilhar);
-}
-
-/* Fundo na experiência e em projetos, que sobem por cima da seção
-   anterior e vão cobrindo ela. Habilidades fica sem fundo: o "Sobre mim"
-   some sozinho, no lugar. */
+/* Fundo na experiência, certificados e projetos, que sobem por cima da
+   seção anterior e vão cobrindo ela. Habilidades fica sem fundo: o
+   "Sobre mim" some sozinho, no lugar. */
 #experiencia,
 #certificados,
 #container-projetos {
@@ -1409,6 +1435,10 @@ footer {
    tudo aparece direto, as seções rolam normalmente (sem travar e
    encolher) e os espaços extras do empilhamento somem. */
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --espaco-empilhar: 0px;
+  }
+
   html,
   .certificados-lista {
     scroll-behavior: auto;
@@ -1434,9 +1464,5 @@ footer {
     transform: none;
     opacity: 1;
     filter: none;
-  }
-
-  :root {
-    --espaco-empilhar: 0px;
   }
 }

@@ -2,22 +2,29 @@
    RESPONSIVE.CSS — ajustes para telas maiores (mobile-first)
 
    O style.css já tem a versão do celular. Aqui ficam só as
-   mudanças, sempre com min-width (do menor para o maior):
-     480px  — celular largo: botão da apresentação menor;
+   mudanças, sempre com min-width (do menor para o maior).
+   Sempre que possível o ajuste é feito trocando variáveis
+   (--cols, --skill-*, --por-vez, --topo-bolinha...) em vez de
+   repetir propriedades.
+
+     480px  — celular largo: botões da apresentação menores;
               habilidades com 4 por linha
-     600px  — tablet pequeno: menu horizontal, mais espaço nas seções,
-              apresentação mais larga, habilidades com 4 por linha
-     640px  — projetos em 2 colunas (destaque na linha toda); cards de habilidade um pouco maiores
+     600px  — tablet pequeno: header em pílula centralizada com o menu
+              na horizontal, mais espaço nas seções, apresentação mais larga
+     640px  — projetos em 2 colunas; certificados 2 por vez;
+              cards de habilidade um pouco maiores
      768px  — tablet: mais espaço entre seções, habilidades com 6 por
-              linha (ainda compactas), contato em grade, cards de
-              experiência maiores
+              linha, contato em grade, certificados com setas à direita,
+              cards de experiência maiores
      960px  — apresentação com mais espaço nas laterais; cards de
               habilidade no tamanho cheio, 4 por linha
-     1080px — habilidades com 6 por linha; projetos em 3 colunas
+     1080px — habilidades com 6 por linha; projetos em 3 colunas;
+              certificados 3 por vez
      1100px — desktop: apresentação com texto e foto lado a lado
+     1100px a 1279px — ajuste fino da apresentação (desktop estreito)
 
-   Tamanhos de texto não aparecem aqui: eles são fluidos (clamp)
-   e ficam nas variáveis do style.css.
+   Tamanhos de texto fluidos (clamp) não aparecem aqui: ficam nas
+   variáveis do style.css.
    ============================================================ */
 
 /* ── 480px — celular largo ───────────────────────────────── */
@@ -40,7 +47,7 @@
     --padding-bloco: 3rem 1.5rem;
   }
 
-  /* pílula centralizada, do tamanho do conteúdo */
+  /* header: pílula centralizada, do tamanho do conteúdo */
   .site-header {
     justify-content: center;
     gap: 1.75rem;
@@ -59,7 +66,7 @@
     margin-right: 1rem;
   }
 
-  .btn-header-contato {
+  .site-header .btn-header-contato {
     display: inline-flex;
   }
 
@@ -70,7 +77,6 @@
 
   .nav-menu {
     position: static;
-    inset: auto;
     display: block;
     background-color: transparent;
     backdrop-filter: none;
@@ -93,18 +99,12 @@
   }
 
   .nav-menu a:hover {
-    background: var(--bg-hover-roxo);
+    background: var(--bg-hover);
   }
 
   .nav-menu a[aria-current="true"] {
     background: var(--cor-primaria);
     color: var(--cor-texto-botao);
-  }
-
-  /* habilidades: cards compactos, 4 por linha */
-  .container-icones-new {
-    --cols: 4;
-    --gap: 1.25rem;
   }
 
   /* apresentação: texto mais largo (subtítulo em uma linha) e foto maior */
@@ -114,6 +114,11 @@
 
   .container-img {
     width: 18rem;
+  }
+
+  /* habilidades: mais espaço entre os cards (continuam 4 por linha) */
+  .container-icones-new {
+    --gap: 1.25rem;
   }
 }
 
@@ -129,6 +134,11 @@
     grid-column: 1 / -1;
   }
 
+  /* com 2 ou mais colunas, cards da mesma linha ficam com a mesma altura */
+  .card-projeto-new {
+    min-height: 23rem;
+  }
+
   .card-destaque .links-projeto-new {
     max-width: 30rem;
   }
@@ -139,23 +149,12 @@
     --gap-cert: 1.25rem;
   }
 
-  /* com 2 ou mais colunas, cards da mesma linha ficam com a mesma altura */
-  .card-projeto-new {
-    min-height: 23rem;
-  }
-
-  /* cards de habilidade: tamanho compacto do tablet (no celular são menores) */
+  /* cards de habilidade: tamanho compacto do tablet */
   .skill-card-new {
-    gap: 0.6rem;
-    padding: 1rem 0.5rem;
-  }
-
-  .skill-card-new i {
-    font-size: 2.2rem;
-  }
-
-  .skill-card-new > span {
-    font-size: 0.78rem;
+    --skill-gap: 0.6rem;
+    --skill-padding: 1rem 0.5rem;
+    --skill-icone: 2.2rem;
+    --skill-texto: 0.78rem;
   }
 }
 
@@ -176,10 +175,6 @@
     text-wrap: balance;
   }
 
-  .footer-card-centered {
-    padding: 4.5rem 3rem 2.5rem;
-  }
-
   /* certificados: título à esquerda e setas à direita */
   .certificados-cabecalho {
     flex-direction: row;
@@ -192,18 +187,11 @@
     text-align: left;
   }
 
-  /* experiência: card mais espaçoso, cargo e período na mesma linha */
-  .timeline-item {
-    padding-left: calc(var(--bolinha) + 1.75rem);
-  }
-
-  .timeline-item::after,
-  .timeline-item::before {
-    top: 2.1rem;
-  }
-
-  .timeline-item::before {
-    bottom: calc(var(--gap-timeline) * -1 - 2.1rem);
+  /* experiência: card mais espaçoso, cargo e período na mesma linha.
+     A bolinha e a linha se reposicionam sozinhas pelas variáveis */
+  .timeline {
+    --topo-bolinha: 2.1rem;
+    --recuo-card: 1.75rem;
   }
 
   .card-experiencia {
@@ -227,6 +215,10 @@
   }
 
   /* contato em grade: e-mail na linha de cima, redes sociais embaixo */
+  .footer-card-centered {
+    padding: 4.5rem 3rem 2.5rem;
+  }
+
   .footer-buttons-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -254,27 +246,21 @@
   }
 
   .skill-card-new {
-    gap: 1rem;
-    padding: 1.6rem 1rem 1.4rem;
-  }
-
-  .skill-card-new i {
-    font-size: 3.2rem;
-  }
-
-  .skill-card-new > span {
-    font-size: 0.95rem;
+    --skill-gap: 1rem;
+    --skill-padding: 1.6rem 1rem 1.4rem;
+    --skill-icone: 3.2rem;
+    --skill-texto: 0.95rem;
   }
 }
 
 /* ── 1080px — habilidades 6 por linha + projetos 3 colunas ─ */
 @media (min-width: 1080px) {
-  .container-icones-new {
-    --cols: 6;
-  }
-
   :root {
     --padding-bloco: 3.5rem 2.5rem;
+  }
+
+  .container-icones-new {
+    --cols: 6;
   }
 
   /* certificados: 3 por vez */
@@ -295,13 +281,13 @@
 
 /* ── 1100px — desktop: texto e foto lado a lado ──────────── */
 @media (min-width: 1100px) {
+  main {
+    max-width: 90%;
+  }
+
   .nav-menu a {
     padding: 0.65rem 1.2rem;
     font-size: 0.9rem;
-  }
-
-  main {
-    max-width: 90%;
   }
 
   .container-apresentacao {
@@ -359,16 +345,12 @@
     padding: 2.5rem;
   }
 
-  /* contato: todos os botões em uma linha */
+  /* contato: todos os botões em uma linha (volta de grade para flex) */
   .footer-buttons-container {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
     width: auto;
-  }
-
-  .btn-primary-email {
-    grid-column: auto;
   }
 
   .footer-btn {
