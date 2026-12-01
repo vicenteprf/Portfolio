@@ -19,20 +19,21 @@
 :root {
   /* ── Cores ── */
   --cor-fundo: #000633;
-  --cor-surface: #04092b; /* fundo de cards */
-  --cor-surface-deep: #020521; /* fundo dos cards "glass" */
-  --cor-primaria: #8a2be2;
-  --cor-primaria-rgb: 138, 43, 226; /* para usar com rgba() */
+  --cor-surface: #0a1a6a; /* fundo de cards */
+  --cor-surface-deep: #11247a; /* fundo dos cards "glass" */
+  --cor-primaria: #22d3ee;
+  --cor-primaria-rgb: 34, 211, 238; /* para usar com rgba() */
   --cor-primaria-60: rgba(var(--cor-primaria-rgb), 0.6);
   --cor-primaria-40: rgba(var(--cor-primaria-rgb), 0.4);
-  --cor-primaria-hover: #a855f7;
-  --cor-violeta-rgb: 124, 58, 237; /* sombra dos botões com degradê */
-  --cor-accent: #c084fc; /* texto/ícone de destaque */
-  --cor-texto: #ffffff;
-  --cor-texto-suave: #8b8a8a;
-  --cor-texto-muted: #94a3b8; /* descrições */
-  --cor-texto-nav: #cfcccc;
-  --cor-muted-dark: #64748b; /* copyright */
+  --cor-primaria-hover: #67e8f9;
+  --cor-violeta-rgb: 34, 211, 238; /* sombra dos botões com degradê */
+  --cor-accent: #22d3ee; /* texto/ícone de destaque */
+  --cor-texto: #eaf6ff;
+  --cor-texto-botao: #000633; /* texto sobre botões em ciano */
+  --cor-texto-suave: #9ab0d6;
+  --cor-texto-muted: #9ab0d6; /* descrições */
+  --cor-texto-nav: #9ab0d6;
+  --cor-muted-dark: #7a8fb8; /* copyright */
 
   /* ── Fundos ── */
   --bg-card-glass:
@@ -43,7 +44,7 @@
     ),
     var(--cor-surface-deep);
   --bg-hover-roxo: rgba(var(--cor-primaria-rgb), 0.15);
-  --gradient-btn: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+  --gradient-btn: linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%);
   /* fundo das seções que sobem por cima de outra (borda de cima suave) */
   --gradient-cobrir: linear-gradient(
     to bottom,
@@ -126,7 +127,7 @@ body {
   padding: 0.75rem 1rem;
   border-radius: var(--radius-sm);
   background: var(--cor-primaria);
-  color: var(--cor-texto);
+  color: var(--cor-texto-botao);
   font-weight: 700;
   text-decoration: none;
   transform: translateY(-200%);
@@ -196,7 +197,7 @@ button:focus-visible {
 .btn-ver-projeto,
 .btn-primary-email {
   background: var(--gradient-btn);
-  color: var(--cor-texto);
+  color: var(--cor-texto-botao);
 }
 
 .btn-codigo-projeto,
@@ -401,6 +402,7 @@ main p {
 .acoes-apresentacao .btn-curriculo {
   border-color: transparent;
   background: var(--gradient-btn);
+  color: var(--cor-texto-botao);
 }
 
 /* Foto de perfil: moldura redonda (.borda) + fundo (::before) + foto */
@@ -428,7 +430,7 @@ main p {
       rgba(var(--cor-primaria-rgb), 0.18),
       transparent 42%
     ),
-    linear-gradient(145deg, #020834 0%, #00031f 58%, #070b3d 100%);
+    linear-gradient(145deg, #071352 0%, #000633 58%, #0a1a6a 100%);
   box-shadow: inset 0 -4rem 5rem rgba(0, 0, 0, 0.35);
 }
 
@@ -703,7 +705,7 @@ main p {
   border: 1px solid var(--cor-primaria-60);
   border-radius: var(--radius-pill);
   background: rgba(var(--cor-primaria-rgb), 0.15);
-  color: #e9d5ff;
+  color: #a5f3fc;
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
@@ -839,7 +841,7 @@ main p {
   padding: 0.25rem 0.65rem;
   border-radius: var(--radius-pill);
   background: var(--gradient-btn);
-  color: var(--cor-texto);
+  color: var(--cor-texto-botao);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -867,7 +869,7 @@ main p {
   border: 1px solid var(--cor-primaria-60);
   border-radius: var(--radius-pill);
   background: rgba(var(--cor-primaria-rgb), 0.15);
-  color: #e9d5ff;
+  color: #a5f3fc;
   font-size: 0.72rem;
   font-weight: 700;
 }
@@ -1073,7 +1075,7 @@ main p {
   border: var(--borda-card);
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.03);
-  color: #cbd5e1;
+  color: #eaf6ff;
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -1163,7 +1165,7 @@ footer {
 
 /* Texto com degradê roxo */
 .destaque-roxo {
-  background: linear-gradient(135deg, #c084fc 0%, #7c3aed 100%);
+  background: linear-gradient(135deg, #67e8f9 0%, #22d3ee 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
