@@ -9,11 +9,12 @@
 
      480px  — celular largo: botões da apresentação menores;
               habilidades com 4 por linha
-     600px  — tablet pequeno: header em pílula centralizada com o menu
-              na horizontal, mais espaço nas seções, apresentação mais larga
+     600px  — tablet pequeno: mais espaço nas seções, apresentação mais
+              larga (o header ainda é o do celular)
      640px  — projetos em 2 colunas; certificados 2 por vez;
               cards de habilidade um pouco maiores
-     768px  — tablet: mais espaço entre seções, habilidades com 6 por
+     768px  — tablet: header em pílula centralizada com o menu na
+              horizontal, mais espaço entre seções, habilidades com 6 por
               linha, contato em grade, certificados com setas à direita,
               cards de experiência maiores
      960px  — apresentação com mais espaço nas laterais; cards de
@@ -47,7 +48,69 @@
     --padding-bloco: 3rem 1.5rem;
   }
 
-  /* header: pílula centralizada, do tamanho do conteúdo */
+  /* apresentação: texto mais largo (subtítulo em uma linha) e foto maior */
+  .section-apresentacao {
+    max-width: 34rem;
+  }
+
+  .container-img {
+    width: 18rem;
+  }
+
+  /* habilidades: mais espaço entre os cards (continuam 4 por linha) */
+  .container-icones-new {
+    --gap: 1.25rem;
+  }
+}
+
+/* ── 640px — projetos em 2 colunas ───────────────────────── */
+@media (min-width: 640px) {
+  .container-projeto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* 3 cards depois do destaque: o último ocupa a linha inteira, senão
+     ficaria sozinho com um buraco do lado (até 1079px; depois são 3 colunas) */
+  /* com 2 ou mais colunas, cards da mesma linha ficam com a mesma altura */
+  .card-projeto-new {
+    min-height: 23rem;
+  }
+
+  /* ...mas o último, sozinho na linha, fica só com a altura do conteúdo
+     (senão sobrava um vazio grande no tablet) */
+  .card-projeto-new:last-child:not(.card-destaque) {
+    grid-column: 1 / -1;
+    min-height: auto;
+  }
+
+  .card-destaque .links-projeto-new {
+    max-width: 30rem;
+  }
+
+  /* certificados: 2 por vez */
+  .certificados-lista {
+    --por-vez: 2;
+    --gap-cert: 1.25rem;
+  }
+
+  /* cards de habilidade: tamanho compacto do tablet */
+  .skill-card-new {
+    --skill-gap: 0.6rem;
+    --skill-padding: 1rem 0.5rem;
+    --skill-icone: 2.2rem;
+    --skill-texto: 0.78rem;
+  }
+}
+
+/* ── 768px — tablet ──────────────────────────────────────── */
+@media (min-width: 768px) {
+  :root {
+    --gap-secoes: 5rem;
+  }
+
+  /* header: pílula centralizada, do tamanho do conteúdo, com o menu na
+     horizontal. Fica em 768px (e não 600px) porque logo + 3 links +
+     "Vamos conversar" precisam de ~610px e não cabiam em 600px */
   .site-header {
     justify-content: center;
     gap: 1.75rem;
@@ -66,8 +129,16 @@
     margin-right: 1rem;
   }
 
+  /* "Vamos conversar" volta a ser pílula com texto */
   .site-header .btn-header-contato {
-    display: inline-flex;
+    width: auto;
+    height: auto;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .btn-header-contato-texto {
+    display: inline;
   }
 
   /* esconde o hambúrguer e desfaz o menu em tela cheia do celular */
@@ -105,63 +176,6 @@
   .nav-menu a[aria-current="true"] {
     background: var(--cor-primaria);
     color: var(--cor-texto-botao);
-  }
-
-  /* apresentação: texto mais largo (subtítulo em uma linha) e foto maior */
-  .section-apresentacao {
-    max-width: 34rem;
-  }
-
-  .container-img {
-    width: 18rem;
-  }
-
-  /* habilidades: mais espaço entre os cards (continuam 4 por linha) */
-  .container-icones-new {
-    --gap: 1.25rem;
-  }
-}
-
-/* ── 640px — projetos em 2 colunas ───────────────────────── */
-@media (min-width: 640px) {
-  .container-projeto {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  /* 3 cards depois do destaque: o último ocupa a linha inteira, senão
-     ficaria sozinho com um buraco do lado (até 1079px; depois são 3 colunas) */
-  .card-projeto-new:last-child:not(.card-destaque) {
-    grid-column: 1 / -1;
-  }
-
-  /* com 2 ou mais colunas, cards da mesma linha ficam com a mesma altura */
-  .card-projeto-new {
-    min-height: 23rem;
-  }
-
-  .card-destaque .links-projeto-new {
-    max-width: 30rem;
-  }
-
-  /* certificados: 2 por vez */
-  .certificados-lista {
-    --por-vez: 2;
-    --gap-cert: 1.25rem;
-  }
-
-  /* cards de habilidade: tamanho compacto do tablet */
-  .skill-card-new {
-    --skill-gap: 0.6rem;
-    --skill-padding: 1rem 0.5rem;
-    --skill-icone: 2.2rem;
-    --skill-texto: 0.78rem;
-  }
-}
-
-/* ── 768px — tablet ──────────────────────────────────────── */
-@media (min-width: 768px) {
-  :root {
-    --gap-secoes: 5rem;
   }
 
   /* habilidades: cards ainda compactos, 6 por linha (o Frontend inteiro
@@ -276,6 +290,7 @@
 
   .card-projeto-new:last-child:not(.card-destaque) {
     grid-column: auto;
+    min-height: 23rem;
   }
 }
 
@@ -313,9 +328,10 @@
     white-space: nowrap;
   }
 
-  .texto-apresentacao {
+  .section-apresentacao .texto-apresentacao {
     max-width: 35rem;
     margin-inline: 0;
+    line-height: 1.1;
   }
 
   .acoes-apresentacao {
