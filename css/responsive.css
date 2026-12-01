@@ -54,6 +54,11 @@
     width: 3rem;
   }
 
+  /* respiro entre a logo e o primeiro link (a pílula do hover encosta) */
+  .site-brand {
+    margin-right: 1rem;
+  }
+
   .btn-header-contato {
     display: inline-flex;
   }
