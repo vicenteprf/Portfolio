@@ -64,6 +64,10 @@
           "Express",
           "PostgreSQL"
         ],
+        "alumniOf": {
+          "@type": "EducationalOrganization",
+          "name": "Digital College"
+        },
         "sameAs": [
           "https://www.linkedin.com/in/vicente-ramos-dev/",
           "https://github.com/vicenteprf"
@@ -148,6 +152,17 @@
           </li>
         </ul>
       </nav>
+
+      <a
+        class="btn-header-contato"
+        href="https://wa.me/5585986353447"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Vamos conversar no WhatsApp (abre em nova aba)"
+      >
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        <span class="btn-header-contato-texto">Vamos conversar</span>
+      </a>
     </header>
 
     <main id="conteudo" tabindex="-1">
@@ -200,38 +215,36 @@
         </div>
       </section>
 
-      <!-- Envolve o "Sobre mim" para o efeito de empilhamento (ver style.css) -->
-      <div class="empilhar-sobre empilhar">
-        <section
-          id="sobre"
-          class="section-sobre-mim"
-          aria-labelledby="titulo-sobre"
-          tabindex="-1"
-        >
-          <h2 id="titulo-sobre">Sobre mim</h2>
-          <p>
-            Trabalhei quatro anos na logística, com controle de estoque,
-            indicadores e liderança de equipe. No dia a dia, percebi que muitos
-            dos problemas que eu resolvia na mão poderiam ser resolvidos com
-            sistemas melhores, e foi isso que me trouxe para a programação.
-          </p>
-          <p>
-            Hoje desenvolvo aplicações web completas com TypeScript, React,
-            Node.js e PostgreSQL, do front-end componentizado à API REST. Antes
-            de pensar no código, procuro entender o processo e o problema de
-            quem vai usar o sistema.
-          </p>
-          <p>
-            Sou formado Full Stack pela Digital College e curso Análise e
-            Desenvolvimento de Sistemas no Centro Universitário Ateneu.
-          </p>
-        </section>
-      </div>
+      <!-- SEÇÃO SOBRE MIM -->
+      <section
+        id="sobre"
+        class="section-sobre-mim"
+        aria-labelledby="titulo-sobre"
+        tabindex="-1"
+      >
+        <h2 id="titulo-sobre">Sobre mim</h2>
+        <p>
+          Trabalhei quatro anos na logística, com controle de estoque,
+          indicadores e liderança de equipe. No dia a dia, percebi que muitos
+          dos problemas que eu resolvia na mão poderiam ser resolvidos com
+          sistemas melhores, e foi isso que me trouxe para a programação.
+        </p>
+        <p>
+          Hoje desenvolvo aplicações web completas com TypeScript, React,
+          Node.js e PostgreSQL, do front-end componentizado à API REST. Antes
+          de pensar no código, procuro entender o processo e o problema de
+          quem vai usar o sistema.
+        </p>
+        <p>
+          Sou formado Full Stack pela Digital College e curso Análise e
+          Desenvolvimento de Sistemas no Centro Universitário Ateneu.
+        </p>
+      </section>
 
       <!-- SEÇÃO HABILIDADES -->
       <section
         id="habilidades"
-        class="secao empilhar"
+        class="secao"
         aria-labelledby="titulo-habilidades"
       >
         <div class="skills-outer-card">
@@ -243,6 +256,7 @@
               <h3 id="skills-frontend" class="skills-grupo-titulo">Frontend</h3>
               <ul
                 class="container-icones-new"
+                role="list"
                 aria-labelledby="skills-frontend"
               >
                 <li class="skill-card-new html5">
@@ -275,7 +289,11 @@
             <!-- Backend -->
             <div class="skills-grupo">
               <h3 id="skills-backend" class="skills-grupo-titulo">Backend</h3>
-              <ul class="container-icones-new" aria-labelledby="skills-backend">
+              <ul
+                class="container-icones-new"
+                role="list"
+                aria-labelledby="skills-backend"
+              >
                 <li class="skill-card-new nodejs">
                   <i class="devicon-nodejs-plain" aria-hidden="true"></i>
                   <span>Node.js</span>
@@ -306,6 +324,7 @@
               </h3>
               <ul
                 class="container-icones-new"
+                role="list"
                 aria-labelledby="skills-ferramentas"
               >
                 <li class="skill-card-new git">
@@ -336,7 +355,7 @@
       <!-- SEÇÃO EXPERIÊNCIA -->
       <section
         id="experiencia"
-        class="secao empilhar"
+        class="secao"
         aria-labelledby="titulo-experiencia"
         tabindex="-1"
       >
@@ -346,7 +365,7 @@
           <!-- Linha do tempo: do cargo mais recente para o mais antigo.
                <ol> porque a ordem importa; a linha e as bolinhas são
                desenhadas no CSS (::before e ::after de cada item) -->
-          <ol class="timeline">
+          <ol class="timeline" role="list">
             <li class="timeline-item timeline-item-atual">
               <article class="card-experiencia">
                 <div class="card-experiencia-topo">
@@ -434,7 +453,7 @@
       <!-- SEÇÃO CERTIFICADOS (carrossel) -->
       <section
         id="certificados"
-        class="secao empilhar"
+        class="secao"
         aria-labelledby="titulo-certificados"
         tabindex="-1"
       >
@@ -477,7 +496,13 @@
             aria-roledescription="carrossel"
             aria-label="Certificados"
           >
-            <ul class="certificados-lista" id="certificados-lista" tabindex="0">
+            <ul
+              class="certificados-lista"
+              id="certificados-lista"
+              role="list"
+              tabindex="0"
+              aria-label="Lista de certificados"
+            >
               <li class="card-certificado">
                 <div class="certificado-imagem certificado-imagem-topo">
                   <img
@@ -492,7 +517,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Digital College</span>
-                    <span class="certificado-meta">ago/2025 — out/2026 · 192h</span>
+                    <span class="certificado-meta"><time datetime="2025-08">ago/2025</time> — <time datetime="2026-10">out/2026</time> · 192h</span>
                   </div>
                   <h3>Formação em Desenvolvimento Full Stack</h3>
                   <p class="certificado-sub">Front-end, back-end e testes automatizados · online ao vivo</p>
@@ -514,7 +539,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Digital College</span>
-                    <span class="certificado-meta">set — nov/2026 · 192h</span>
+                    <span class="certificado-meta"><time datetime="2026-09">set</time> — <time datetime="2026-11">nov/2026</time> · 192h</span>
                   </div>
                   <h3>Assistência de Ensino em Desenvolvimento de Sistemas para a Web</h3>
                   <p class="certificado-sub">Formação Desenvolvedor Full Stack · Geração Tech 4.0</p>
@@ -535,7 +560,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Digital College</span>
-                    <span class="certificado-meta">out/2026 · 3h</span>
+                    <span class="certificado-meta"><time datetime="2026-10">out/2026</time> · 3h</span>
                   </div>
                   <h3>Evoluindo a arquitetura front-end: como organizar projetos escaláveis</h3>
                   <p class="certificado-sub">Workshop presencial · Digital Plus Live</p>
@@ -564,7 +589,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Udemy</span>
-                    <span class="certificado-meta">jun/2026 · 6h</span>
+                    <span class="certificado-meta"><time datetime="2026-06">jun/2026</time> · 6h</span>
                   </div>
                   <h3>Curso completo de APIs com Node.js, Express + MongoDB, SQL</h3>
                   <p class="certificado-sub">Matheus Fraga</p>
@@ -593,7 +618,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Udemy</span>
-                    <span class="certificado-meta">mai/2026 · 17,5h</span>
+                    <span class="certificado-meta"><time datetime="2026-05">mai/2026</time> · 17,5h</span>
                   </div>
                   <h3>React JS com TypeScript do zero ao avançado na prática</h3>
                   <p class="certificado-sub">Matheus Fraga</p>
@@ -622,7 +647,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Udemy</span>
-                    <span class="certificado-meta">mar/2026 · 15,5h</span>
+                    <span class="certificado-meta"><time datetime="2026-03">mar/2026</time> · 15,5h</span>
                   </div>
                   <h3>TypeScript do básico ao avançado (c/ React, Express)</h3>
                   <p class="certificado-sub">Matheus Battisti · Hora de Codar</p>
@@ -651,7 +676,7 @@
                 <div class="certificado-corpo">
                   <div class="certificado-topo">
                     <span class="certificado-org">Udemy</span>
-                    <span class="certificado-meta">jan/2026 · 8h</span>
+                    <span class="certificado-meta"><time datetime="2026-01">jan/2026</time> · 8h</span>
                   </div>
                   <h3>Aprenda JavaScript em 7 dias + projetos reais</h3>
                   <p class="certificado-sub">Andre Iacono</p>
@@ -674,6 +699,7 @@
           <div
             class="certificados-indicadores"
             id="certificados-indicadores"
+            role="group"
             aria-label="Escolher posição do carrossel"
           ></div>
         </div>
@@ -682,7 +708,7 @@
       <!-- SEÇÃO PROJETOS -->
       <section
         id="container-projetos"
-        class="secao empilhar"
+        class="secao"
         aria-labelledby="titulo-projetos"
         tabindex="-1"
       >
@@ -714,7 +740,7 @@
                 API em Express com Prisma e PostgreSQL.
               </p>
 
-              <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
+              <ul class="tecnologias-new" role="list" aria-label="Tecnologias utilizadas">
                 <li class="tech-pill-new">React</li>
                 <li class="tech-pill-new">TypeScript</li>
                 <li class="tech-pill-new">Tailwind</li>
@@ -780,7 +806,7 @@
                 inicia.
               </p>
 
-              <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
+              <ul class="tecnologias-new" role="list" aria-label="Tecnologias utilizadas">
                 <li class="tech-pill-new">React</li>
                 <li class="tech-pill-new">TypeScript</li>
                 <li class="tech-pill-new">Express</li>
@@ -826,7 +852,7 @@
                 gráficos em Recharts, com front-end em React e API em Express.
               </p>
 
-              <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
+              <ul class="tecnologias-new" role="list" aria-label="Tecnologias utilizadas">
                 <li class="tech-pill-new">React</li>
                 <li class="tech-pill-new">TypeScript</li>
                 <li class="tech-pill-new">Tailwind</li>
@@ -873,7 +899,7 @@
                 em tempo real, em React com TypeScript.
               </p>
 
-              <ul class="tecnologias-new" aria-label="Tecnologias utilizadas">
+              <ul class="tecnologias-new" role="list" aria-label="Tecnologias utilizadas">
                 <li class="tech-pill-new">React</li>
                 <li class="tech-pill-new">TypeScript</li>
                 <li class="tech-pill-new">CSS3</li>
@@ -903,13 +929,6 @@
           </div>
         </div>
       </section>
-
-      <!--
-        Espaço vazio para o efeito de empilhamento: o position: sticky só
-        segura projetos até o fim do <main>. Esse espaço estica o <main> até
-        o fim da página (o footer sobe por cima dele com margin-top negativo).
-      -->
-      <div class="espaco-empilhamento" aria-hidden="true"></div>
     </main>
 
     <footer class="secao" aria-labelledby="titulo-contato">
@@ -957,17 +976,6 @@
             >
               <i class="devicon-github-original" aria-hidden="true"></i>
               <span>GitHub</span>
-            </a>
-
-            <a
-              href="https://wa.me/5585986353447"
-              class="footer-btn btn-outline"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Contato via WhatsApp (abre em nova aba)"
-            >
-              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-              <span>WhatsApp</span>
             </a>
           </address>
 
