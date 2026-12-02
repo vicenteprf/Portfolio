@@ -324,6 +324,20 @@ function espacoDoHeader() {
   return header ? header.getBoundingClientRect().bottom + 16 : 0;
 }
 
+// Esmaecimento no topo (body::before no CSS): informa onde o header termina
+// e liga a camada só depois que a página rola um pouco
+function atualizarEsmaecimento() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const raiz = document.documentElement;
+  raiz.style.setProperty("--header-fim", `${header.getBoundingClientRect().bottom}px`);
+  raiz.classList.toggle("pagina-rolada", window.scrollY > 10);
+}
+
+window.addEventListener("scroll", atualizarEsmaecimento, { passive: true });
+window.addEventListener("resize", atualizarEsmaecimento);
+atualizarEsmaecimento();
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (evento) => {
     const alvo = document.querySelector(link.getAttribute("href"));

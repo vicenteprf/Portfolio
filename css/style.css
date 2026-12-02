@@ -322,6 +322,32 @@ button:focus-visible {
   color: var(--cor-texto);
 }
 
+/* Esmaecimento no topo: camada fixa entre o conteúdo e o header. Tem a
+   cor do fundo até o fim do header e depois vira um degradê transparente,
+   então o conteúdo que sobe some aos poucos em vez de passar por trás do
+   header. --header-fim (onde o header termina) vem do script.js.
+   Só aparece depois que a página rola (classe .pagina-rolada no <html>):
+   no topo da página ela cobriria parte da foto. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 400; /* acima das seções e do footer, abaixo do header (500) */
+  height: calc(var(--header-fim, 5rem) + 4rem);
+  background: linear-gradient(
+    to bottom,
+    var(--cor-fundo) var(--header-fim, 5rem),
+    rgba(var(--cor-fundo-rgb), 0)
+  );
+  opacity: 0;
+  pointer-events: none; /* cliques passam direto para o conteúdo */
+  transition: opacity var(--transicao-rapida);
+}
+
+.pagina-rolada body::before {
+  opacity: 1;
+}
+
 /* Botão "Vamos conversar" (WhatsApp), só contorno.
    Celular: círculo de 44px só com o ícone, ao lado do menu (o nome
    acessível vem do aria-label). A partir de 768px mostra o texto.
