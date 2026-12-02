@@ -10,7 +10,7 @@
      3. Componentes reutilizáveis (cards, etiquetas e botões)
      4. Layout e seções (header, main, apresentação, sobre,
         habilidades, experiência, certificados, projetos, footer)
-     5. Efeitos de rolagem (entrada e empilhamento)
+     5. Efeitos de rolagem (entrada das seções)
 
    Regra de ouro: cor, raio, sombra e transição sempre por token.
    Para mudar a paleta do site, basta mexer no bloco 1.
@@ -66,12 +66,6 @@
     var(--cor-primaria-hover) 0%,
     var(--cor-primaria) 100%
   );
-  /* fundo das seções que sobem por cima de outra (borda de cima suave) */
-  --gradient-cobrir: linear-gradient(
-    to bottom,
-    transparent,
-    var(--cor-fundo) 6rem
-  );
 
   /* ── Bordas ── */
   --borda-card: 1px solid var(--cor-primaria-35);
@@ -119,7 +113,6 @@
   --gap-secoes: 3rem; /* espaço entre as seções do <main> */
   --padding-secao: 3rem 0; /* habilidades, experiência, certificados e projetos */
   --padding-bloco: 1.5rem 0; /* caixa interna dessas seções */
-  --espaco-empilhar: 40vh; /* tempo que uma seção fica parada (ver efeitos) */
 }
 
 /* ============================================================
@@ -279,7 +272,7 @@ button:focus-visible {
 /* Header fixo: position: sticky deixa ele no fluxo normal (ocupa o mesmo
    espaço de antes, sem empurrar nada) e, ao rolar, ele para no topo.
    top = margin-top, então ele trava exatamente onde já estava, sem pular.
-   z-index acima das seções empilhadas (0) e do footer (2); o link
+   z-index acima do conteúdo e da camada de esmaecimento (400); o link
    "pular para o conteúdo" (1000) continua por cima de tudo. */
 .site-header {
   --header-topo: 0.9rem; /* distância do topo da tela (768px+: 1.25rem) */
@@ -332,7 +325,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0 0 auto;
-  z-index: 400; /* acima das seções e do footer, abaixo do header (500) */
+  z-index: 400; /* acima do conteúdo, abaixo do header (500) */
   height: calc(var(--header-fim, 5rem) + 4rem);
   background: linear-gradient(
     to bottom,
@@ -613,9 +606,7 @@ main p {
   text-wrap: pretty;
 }
 
-/* ── Habilidades, experiência, certificados e projetos: estrutura compartilhada ──
-   margin-top = espaço antes de cada uma: enquanto a pessoa rola por ele,
-   a seção anterior fica parada e nítida (ver "segurar" no JS) */
+/* ── Habilidades, experiência, certificados e projetos: estrutura compartilhada ── */
 #habilidades,
 #experiencia,
 #certificados,
@@ -624,7 +615,6 @@ main p {
   justify-content: center;
   align-items: center;
   width: 100%;
-  margin-top: var(--espaco-empilhar);
   padding: var(--padding-secao);
 }
 
@@ -1240,20 +1230,14 @@ main p {
 
 /* ── Footer (contato) ── */
 footer {
-  /* fica por cima de projetos, mas SEM fundo: assim projetos encolhe e
-     some no lugar enquanto o card de contato sobe */
-  position: relative;
-  z-index: 2;
   display: flex;
   flex-direction: column;
   justify-content: center;
   width: 100%;
-  /* ocupa a tela inteira e sobe por cima do .espaco-empilhamento
+  /* ocupa a tela inteira, com o card de contato no meio
      (vh antes de svh: navegador sem suporte a svh fica com o vh) */
   min-height: 100vh;
   min-height: 100svh;
-  margin-top: -100vh;
-  margin-top: -100svh;
   padding: 4rem 1rem 3rem;
 }
 
@@ -1390,7 +1374,7 @@ footer {
 }
 
 /* ============================================================
-   5. EFEITOS DE ROLAGEM
+   5. EFEITOS DE ROLAGEM (entrada das seções)
    ============================================================ */
 
 /* ── Entrada (classe .show colocada pelo IntersectionObserver) ──
@@ -1454,73 +1438,15 @@ footer {
   transition: none !important;
 }
 
-/* ── Empilhamento (seções com a classe .empilhar) ──
-   A seção trava no lugar (sticky) e, conforme a pessoa rola, vai encolhendo
-   e sumindo enquanto a próxima sobe por cima. As variáveis vêm do script.js:
-     --topo-fixo: onde a seção trava
-     --origem-y:  ponto de onde ela encolhe (centro da parte visível)
-     --progresso: 0 (próxima seção ainda embaixo) até 1 (seção sumiu)
-   Cada seção seguinte vem depois no HTML, então fica por cima da anterior.
-   O espaço antes de cada seção (margin-top) está na estrutura compartilhada. */
-.empilhar {
-  position: sticky;
-  top: var(--topo-fixo, 0px);
-  z-index: 0;
-  transform-origin: 50% var(--origem-y, 50%);
-  transform: scale(calc(1 - 0.15 * var(--progresso, 0)));
-  opacity: calc(1 - var(--progresso, 0));
-  filter: blur(calc(6px * var(--progresso, 0)));
-}
-
-/* Sobre mim: o empilhamento fica no div que envolve a seção, porque a
-   seção já usa transform/opacity na entrada (com transition).
-   No celular e tablet o "Sobre mim" ocupa a tela inteira, com o card no
-   meio. Assim, quando ele trava (ou ao clicar em "Sobre mim" no menu),
-   só ele aparece na tela, sem um pedaço da apresentação em cima.
-   No desktop volta ao tamanho do card (ver responsive.css, 1100px). */
-.empilhar-sobre {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 100vh;
-  min-height: 100svh; /* altura da tela sem a barra do navegador */
-}
-
-/* Fundo na experiência, certificados e projetos, que sobem por cima da
-   seção anterior e vão cobrindo ela. Habilidades fica sem fundo: o
-   "Sobre mim" some sozinho, no lugar. */
-#experiencia,
-#certificados,
+/* o conteúdo de projetos entra da direita: sem rolagem horizontal */
 #container-projetos {
-  background: var(--gradient-cobrir);
-}
-
-#container-projetos {
-  /* ocupa pelo menos a tela inteira: quando projetos chega no topo,
-     o footer ainda está fora da tela (svh = altura sem a barra do navegador) */
-  min-height: 100vh;
-  min-height: 100svh;
-  /* o conteúdo entrando da direita não gera rolagem horizontal */
   overflow-x: clip;
-}
-
-/* Espaço no fim do <main> para projetos continuar travada (sticky):
-   100svh = área que o footer ocupa por cima (margin-top negativo)
-   + o tempo parado antes do footer aparecer */
-.espaco-empilhamento {
-  height: calc(var(--espaco-empilhar) + 100vh);
-  height: calc(var(--espaco-empilhar) + 100svh);
 }
 
 /* ── Movimento reduzido ──
    Quem ativa "reduzir movimento" no sistema vê o site sem animações:
-   tudo aparece direto, as seções rolam normalmente (sem travar e
-   encolher) e os espaços extras do empilhamento somem. */
+   tudo aparece direto, sem as entradas das seções. */
 @media (prefers-reduced-motion: reduce) {
-  :root {
-    --espaco-empilhar: 0px;
-  }
-
   html,
   .certificados-lista {
     scroll-behavior: auto;
@@ -1538,13 +1464,5 @@ footer {
     opacity: 1;
     filter: none;
     transform: none;
-  }
-
-  .empilhar {
-    position: relative;
-    top: auto;
-    transform: none;
-    opacity: 1;
-    filter: none;
   }
 }
