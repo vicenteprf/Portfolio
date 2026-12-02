@@ -276,14 +276,22 @@ button:focus-visible {
    ============================================================ */
 
 /* ── Header e navegação ── */
+/* Header fixo: position: sticky deixa ele no fluxo normal (ocupa o mesmo
+   espaço de antes, sem empurrar nada) e, ao rolar, ele para no topo.
+   top = margin-top, então ele trava exatamente onde já estava, sem pular.
+   z-index acima das seções empilhadas (0) e do footer (2); o link
+   "pular para o conteúdo" (1000) continua por cima de tudo. */
 .site-header {
-  position: relative;
+  --header-topo: 0.9rem; /* distância do topo da tela (768px+: 1.25rem) */
+  position: sticky;
+  top: var(--header-topo);
+  z-index: 500;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   /* pílula flutuante: solta do topo e das laterais */
-  margin: 0.9rem 1rem 0;
+  margin: var(--header-topo) 1rem 0;
   padding: 0.25rem 0.25rem 0.25rem 0.9rem;
   border: var(--borda-card);
   border-radius: var(--radius-pill);

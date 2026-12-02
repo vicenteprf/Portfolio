@@ -316,6 +316,14 @@ function posicaoNaPagina(elemento) {
   return topo;
 }
 
+// Espaço que o header fixo ocupa no topo da tela (mais uma folga de 16px).
+// Os pulos do menu param abaixo dele, senão o título da seção ficaria
+// escondido atrás do header.
+function espacoDoHeader() {
+  const header = document.querySelector(".site-header");
+  return header ? header.getBoundingClientRect().bottom + 16 : 0;
+}
+
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (evento) => {
     const alvo = document.querySelector(link.getAttribute("href"));
@@ -338,13 +346,14 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
       const posicaoOriginal = posicaoNaPagina(bloco);
       bloco.style.position = "";
 
-      // Se a seção é mais alta que a tela (topo fixo negativo), vai para o
-      // começo dela; senão, para o ponto em que ela trava centralizada.
+      // Se a seção trava centralizada abaixo do header, vai para o ponto em
+      // que ela trava; se é alta (topo fixo negativo) ou travaria atrás do
+      // header, vai para o começo dela, logo abaixo do header.
       const topoFixo = parseFloat(bloco.style.getPropertyValue("--topo-fixo"));
-      topo = posicaoOriginal - Math.max(topoFixo || 0, 0);
+      topo = posicaoOriginal - Math.max(topoFixo || 0, espacoDoHeader());
     } else {
       const margem = parseFloat(getComputedStyle(alvo).scrollMarginTop) || 0;
-      topo = posicaoNaPagina(alvo) - margem;
+      topo = posicaoNaPagina(alvo) - margem - espacoDoHeader();
     }
 
     // "instant" pula direto para a seção. Com "smooth" a página rolava

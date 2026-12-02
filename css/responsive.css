@@ -112,11 +112,12 @@
      horizontal. Fica em 768px (e não 600px) porque logo + 3 links +
      "Vamos conversar" precisam de ~610px e não cabiam em 600px */
   .site-header {
+    --header-topo: 1.25rem;
     justify-content: center;
     gap: 1.75rem;
     width: fit-content;
     max-width: calc(100% - 2rem);
-    margin: 1.25rem auto 0;
+    margin: var(--header-topo) auto 0;
     padding: 0.375rem 0.375rem 0.375rem 1.1rem;
   }
 
